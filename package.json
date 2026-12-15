@@ -1,0 +1,13 @@
+
+{
+  "name": "ethio-jihad-islamic-app",
+  "version": "1.0.0",
+  "description": "ETHIO JIHAD Islamic community application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
