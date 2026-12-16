@@ -7,6 +7,15 @@ const PORT = process.env.PORT || 10000;
 
 app.use(express.json());
 
+app.get("/config", (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+
+  res.json({
+    supabaseUrl: process.env.SUPABASE_URL || "",
+    supabaseKey: process.env.SUPABASE_PUBLISHABLE_KEY || ""
+  });
+});
+
 app.use(express.static(__dirname));
 
 app.get("/health", (req, res) => {
@@ -21,5 +30,5 @@ app.get("*", (req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`ETHIO JIHAD running on port ${PORT}`);
+  console.log("ETHIO JIHAD running on port " + PORT);
 });
