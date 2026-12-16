@@ -6,190 +6,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#063d2c">
 <title>ETHIO JIHAD</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #063d2c;
-  color: white;
-  min-height: 100vh;
-}
-
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  text-align: center;
-  padding: 35px 22px;
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, #248b62 0%, transparent 55%),
-    linear-gradient(145deg, #031e19, #07563d 55%, #021b16);
-}
-
-.hero::before {
-  content: "☪";
-  position: absolute;
-  top: 23%;
-  font-size: 210px;
-  color: rgba(255,255,255,.045);
-}
-
-.top {
-  z-index: 1;
-  width: 100%;
-}
-
-.logo {
-  color: #f3d17b;
-  font-size: 29px;
-  font-weight: 900;
-  letter-spacing: 3px;
-}
-
-.subtitle {
-  font-size: 13px;
-  margin-top: 9px;
-  color: #e5e5d9;
-}
-
-.art {
-  width: 100%;
-  max-width: 390px;
-  z-index: 1;
-  margin: 10px 0;
-}
-
-.art svg {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 12px 20px #001b12);
-}
-
-.welcome {
-  z-index: 1;
-  width: 100%;
-  max-width: 400px;
-  padding-bottom: 20px;
-}
-
-.welcome h1 {
-  color: #f5d78b;
-  font-size: 27px;
-  margin-bottom: 13px;
-}
-
-.welcome p {
-  color: #e3eee7;
-  line-height: 1.8;
-  font-size: 14px;
-  margin-bottom: 25px;
-}
-
-.actions {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.btn {
-  display: block;
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: 2px solid #e8c66d;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.login {
-  background: #e8c66d;
-  color: #073d2c;
-}
-
-.signup {
-  background: transparent;
-  color: white;
-}
-
-.footer {
-  z-index: 1;
-  color: #b9d2c5;
-  font-size: 11px;
-}
-
-.dialog {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  background: #000b;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-}
-
-.dialog-box {
-  background: white;
-  color: #153d2e;
-  width: 100%;
-  max-width: 360px;
-  border-radius: 16px;
-  padding: 25px;
-}
-
-.dialog-box h2 {
-  margin-bottom: 18px;
-}
-
-.dialog-box input {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  margin-bottom: 12px;
-  font-size: 15px;
-}
-
-.dialog-box button {
-  width: 100%;
-  padding: 13px;
-  background: #087b55;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
-  margin-top: 5px;
-}
-
-.close {
-  background: #ddd !important;
-  color: #222 !important;
-}
-
-@media (max-height: 650px) {
-  .hero { padding: 18px; }
-  .art { max-width: 230px; }
-  .hero::before { top: 15%; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#063d2c;color:white;min-height:100vh}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:35px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#248b62 0%,transparent 55%),linear-gradient(145deg,#031e19,#07563d 55%,#021b16)}
+.hero:before{content:"☪";position:absolute;top:23%;font-size:210px;color:#ffffff0b}
+.top,.art,.welcome,.footer{z-index:1}
+.top{width:100%}
+.logo{color:#f3d17b;font-size:29px;font-weight:900;letter-spacing:3px}
+.subtitle{font-size:13px;margin-top:9px;color:#e5e5d9}
+.art{width:100%;max-width:390px;margin:10px 0}
+.art svg{width:100%;height:auto;filter:drop-shadow(0 12px 20px #001b12)}
+.welcome{width:100%;max-width:400px;padding-bottom:20px}
+.welcome h1{color:#f5d78b;font-size:27px;margin-bottom:13px}
+.welcome p{color:#e3eee7;line-height:1.8;font-size:14px;margin-bottom:25px}
+.actions{display:flex;flex-direction:column;gap:13px}
+.btn{display:block;width:100%;padding:16px;border-radius:12px;border:2px solid #e8c66d;font-size:16px;font-weight:bold;cursor:pointer}
+.login{background:#e8c66d;color:#073d2c}
+.signup{background:transparent;color:white}
+.footer{color:#b9d2c5;font-size:11px}
+.dialog{display:none;position:fixed;inset:0;z-index:5;background:#000b;justify-content:center;align-items:center;padding:20px;overflow:auto}
+.dialog-box{background:white;color:#153d2e;width:100%;max-width:380px;border-radius:16px;padding:25px;max-height:90vh;overflow:auto}
+.dialog-box h2{margin-bottom:18px}
+.dialog-box input{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin-bottom:12px;font-size:15px}
+.dialog-box button{width:100%;padding:14px;background:#087b55;color:white;border:0;border-radius:8px;font-weight:bold;margin-top:8px;cursor:pointer}
+.dialog-box .close{background:#ddd;color:#222}
+#message{font-size:13px;line-height:1.6;margin:12px 0;color:#a02}
+#dashboard{display:none;min-height:100vh;background:#063d2c;padding:30px 20px;text-align:center}
+.dashbox{max-width:500px;margin:40px auto;background:#ffffff12;padding:25px;border:1px solid #e8c66d;border-radius:16px}
+.dashbox h1{color:#f3d17b;margin-bottom:15px}
+.dashbox p{line-height:1.8;margin:12px 0}
+#logout{background:#e8c66d;color:#073d2c;border:0;padding:13px 25px;border-radius:9px;font-weight:bold;margin-top:20px}
+@media(max-height:650px){.hero{padding:18px}.art{max-width:230px}.hero:before{top:15%}}
 </style>
 </head>
-
 <body>
 
-<section class="hero">
-
+<section class="hero" id="welcomePage">
   <div class="top">
     <div class="logo">ETHIO JIHAD</div>
     <div class="subtitle">የኢትዮጵያ የመገናኛ መድረክ</div>
@@ -203,105 +58,202 @@ body {
           <stop offset="1" stop-color="#b88932"/>
         </linearGradient>
       </defs>
-
       <path d="M25 230 H375" stroke="#d5b86b" stroke-width="3"/>
-
-      <path d="M65 230 V130 Q65 105 90 105 Q115 105 115 130 V230"
-        fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
-
-      <path d="M45 130 Q90 65 135 130 Z"
-        fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
-
-      <path d="M90 65 V35 M82 45 L90 25 L98 45"
-        stroke="url(#gold)" stroke-width="3" fill="none"/>
-
-      <path d="M140 230 V145 Q140 70 200 55 Q260 70 260 145 V230"
-        fill="#08764e" stroke="url(#gold)" stroke-width="4"/>
-
-      <path d="M145 145 Q200 5 255 145 Z"
-        fill="#13885b" stroke="url(#gold)" stroke-width="4"/>
-
-      <path d="M200 55 V20 M191 30 L200 10 L209 30"
-        stroke="url(#gold)" stroke-width="3" fill="none"/>
-
-      <path d="M285 230 V130 Q285 105 310 105 Q335 105 335 130 V230"
-        fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
-
-      <path d="M270 130 Q310 65 350 130 Z"
-        fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
-
-      <path d="M310 65 V35 M302 45 L310 25 L318 45"
-        stroke="url(#gold)" stroke-width="3" fill="none"/>
-
-      <path d="M185 230 V175 Q200 145 215 175 V230"
-        fill="#032d21" stroke="#e6c878" stroke-width="3"/>
-
-      <g fill="#e6c878">
-        <circle cx="90" cy="155" r="7"/>
-        <circle cx="310" cy="155" r="7"/>
-        <circle cx="165" cy="125" r="5"/>
-        <circle cx="235" cy="125" r="5"/>
-      </g>
+      <path d="M65 230 V130 Q65 105 90 105 Q115 105 115 130 V230" fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M45 130 Q90 65 135 130 Z" fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M90 65 V35 M82 45 L90 25 L98 45" stroke="url(#gold)" stroke-width="3" fill="none"/>
+      <path d="M140 230 V145 Q140 70 200 55 Q260 70 260 145 V230" fill="#08764e" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M145 145 Q200 5 255 145 Z" fill="#13885b" stroke="url(#gold)" stroke-width="4"/>
+      <path d="M200 55 V20 M191 30 L200 10 L209 30" stroke="url(#gold)" stroke-width="3" fill="none"/>
+      <path d="M285 230 V130 Q285 105 310 105 Q335 105 335 130 V230" fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M270 130 Q310 65 350 130 Z" fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
+      <path d="M310 65 V35 M302 45 L310 25 L318 45" stroke="url(#gold)" stroke-width="3" fill="none"/>
+      <path d="M185 230 V175 Q200 145 215 175 V230" fill="#032d21" stroke="#e6c878" stroke-width="3"/>
+      <g fill="#e6c878"><circle cx="90" cy="155" r="7"/><circle cx="310" cy="155" r="7"/><circle cx="165" cy="125" r="5"/><circle cx="235" cy="125" r="5"/></g>
     </svg>
   </div>
 
   <div class="welcome">
     <h1>እንኳን በደህና መጡ</h1>
-    <p>
-      ከሰዎች ጋር ይገናኙ፣ ማህበረሰቦችን ይቀላቀሉ
-      እና በሰላም ይወያዩ።
-    </p>
-
+    <p>ከሰዎች ጋር ይገናኙ፣ ማህበረሰቦችን ይቀላቀሉ እና በሰላም ይወያዩ።</p>
     <div class="actions">
-      <button class="btn login" onclick="openForm('login')">
-        LOGIN
-      </button>
-
-      <button class="btn signup" onclick="openForm('signup')">
-        SIGN UP
-      </button>
+      <button class="btn login" onclick="openForm('login')">LOGIN</button>
+      <button class="btn signup" onclick="openForm('signup')">SIGN UP</button>
     </div>
   </div>
-
-  <div class="footer">
-    ETHIO JIHAD © 2026
-  </div>
-
+  <div class="footer">ETHIO JIHAD © 2026</div>
 </section>
 
 <div class="dialog" id="dialog">
   <div class="dialog-box">
     <h2 id="formTitle">LOGIN</h2>
-
-    <input id="name" placeholder="ስም" style="display:none">
-    <input type="email" placeholder="Email">
-    <input type="password" placeholder="Password">
-
-    <button onclick="alert('የመለያ ስርዓቱ በBackend ደረጃ ይገነባል።')">
-      CONTINUE
-    </button>
-
-    <button class="close" onclick="closeForm()">
-      CLOSE
-    </button>
+    <form id="authForm">
+      <input id="name" type="text" placeholder="ሙሉ ስም" autocomplete="name" style="display:none">
+      <input id="email" type="email" placeholder="Email" autocomplete="email" required>
+      <input id="password" type="password" placeholder="Password (ቢያንስ 6 ቁምፊ)" autocomplete="current-password" minlength="6" required>
+      <button type="submit" id="submitBtn">CONTINUE</button>
+    </form>
+    <p id="message" role="status"></p>
+    <button class="close" onclick="closeForm()">CLOSE</button>
   </div>
 </div>
 
-<script>
-function openForm(type) {
-  document.getElementById("dialog").style.display = "flex";
+<section id="dashboard">
+  <div class="dashbox">
+    <h1>ETHIO JIHAD</h1>
+    <h2>እንኳን ደህና መጡ!</h2>
+    <p id="userName"></p>
+    <p id="userEmail"></p>
+    <p>የሰላማዊ ትምህርትና ውይይት መድረክ</p>
+    <button id="logout" onclick="logout()">LOG OUT</button>
+  </div>
+</section>
 
-  document.getElementById("formTitle").innerText =
+<script>
+let supabaseClient = null;
+let currentMode = "login";
+
+const dialog = document.getElementById("dialog");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+async function initialize() {
+  try {
+    const response = await fetch("/config", {cache:"no-store"});
+    if (!response.ok) throw new Error("Server configuration unavailable");
+
+    const config = await response.json();
+
+    if (!config.supabaseUrl || !config.supabaseKey) {
+      throw new Error("Supabase configuration is missing. Contact the administrator.");
+    }
+
+    if (!window.supabase) {
+      throw new Error("Authentication library could not load. Check your internet connection.");
+    }
+
+    supabaseClient = window.supabase.createClient(
+      config.supabaseUrl,
+      config.supabaseKey
+    );
+
+    const {data, error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
+
+    if (data.session) showDashboard(data.session.user);
+
+  } catch (error) {
+    console.error(error);
+    message.textContent = "የስርዓቱ ግንኙነት አልተሳካም። እባክዎ በኋላ ይሞክሩ።";
+  }
+}
+
+function openForm(type) {
+  currentMode = type;
+  document.getElementById("formTitle").textContent =
     type === "login" ? "LOGIN" : "CREATE ACCOUNT";
 
   document.getElementById("name").style.display =
     type === "signup" ? "block" : "none";
+
+  document.getElementById("password").autocomplete =
+    type === "signup" ? "new-password" : "current-password";
+
+  document.getElementById("name").required = type === "signup";
+  document.getElementById("submitBtn").textContent =
+    type === "login" ? "LOGIN" : "CREATE ACCOUNT";
+
+  message.textContent = "";
+  dialog.style.display = "flex";
 }
 
 function closeForm() {
-  document.getElementById("dialog").style.display = "none";
+  dialog.style.display = "none";
 }
-</script>
 
+function showDashboard(user) {
+  document.getElementById("welcomePage").style.display = "none";
+  dialog.style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  const displayName = user.user_metadata?.full_name || "ተጠቃሚ";
+  document.getElementById("userName").textContent = "ስም: " + displayName;
+  document.getElementById("userEmail").textContent = "Email: " + user.email;
+}
+
+document.getElementById("authForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!supabaseClient) {
+    message.textContent = "Supabase ገና አልተገናኘም። ገጹን Refresh ያድርጉ።";
+    return;
+  }
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const name = document.getElementById("name").value.trim();
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "PLEASE WAIT...";
+  message.textContent = "";
+
+  try {
+    if (currentMode === "signup") {
+      if (!name) throw new Error("እባክዎ ስምዎን ያስገቡ።");
+
+      const {data, error} = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {full_name: name}
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        showDashboard(data.session.user);
+      } else {
+        message.style.color = "#087b55";
+        message.textContent =
+          "ምዝገባዎ ተሳክቷል። Email ይክፈቱና የማረጋገጫ መልዕክቱን ይከተሉ።";
+      }
+
+    } else {
+      const {data, error} = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+      showDashboard(data.user);
+    }
+
+  } catch (error) {
+    message.style.color = "#b00020";
+    message.textContent = error.message || "ስህተት ተፈጥሯል። እንደገና ይሞክሩ።";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent =
+      currentMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
+  }
+});
+
+async function logout() {
+  if (!supabaseClient) return;
+
+  const {error} = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout አልተሳካም። እንደገና ይሞክሩ።");
+    return;
+  }
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("welcomePage").style.display = "flex";
+}
+
+initialize();
+</script>
 </body>
 </html>
