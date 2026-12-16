@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063d2c">
+<title>ETHIO JIHAD</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #063d2c;
+  color: white;
+  min-height: 100vh;
+}
+
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 35px 22px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #248b62 0%, transparent 55%),
+    linear-gradient(145deg, #031e19, #07563d 55%, #021b16);
+}
+
+.hero::before {
+  content: "☪";
+  position: absolute;
+  top: 23%;
+  font-size: 210px;
+  color: rgba(255,255,255,.045);
+}
+
+.top {
+  z-index: 1;
+  width: 100%;
+}
+
+.logo {
+  color: #f3d17b;
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 13px;
+  margin-top: 9px;
+  color: #e5e5d9;
+}
+
+.art {
+  width: 100%;
+  max-width: 390px;
+  z-index: 1;
+  margin: 10px 0;
+}
+
+.art svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 12px 20px #001b12);
+}
+
+.welcome {
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding-bottom: 20px;
+}
+
+.welcome h1 {
+  color: #f5d78b;
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+.welcome p {
+  color: #e3eee7;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 2px solid #e8c66d;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login {
+  background: #e8c66d;
+  color: #073d2c;
+}
+
+.signup {
+  background: transparent;
+  color: white;
+}
+
+.footer {
+  z-index: 1;
+  color: #b9d2c5;
+  font-size: 11px;
+}
+
+.dialog {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  background: #000b;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.dialog-box {
+  background: white;
+  color: #153d2e;
+  width: 100%;
+  max-width: 360px;
+  border-radius: 16px;
+  padding: 25px;
+}
+
+.dialog-box h2 {
+  margin-bottom: 18px;
+}
+
+.dialog-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.dialog-box button {
+  width: 100%;
+  padding: 13px;
+  background: #087b55;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.close {
+  background: #ddd !important;
+  color: #222 !important;
+}
+
+@media (max-height: 650px) {
+  .hero { padding: 18px; }
+  .art { max-width: 230px; }
+  .hero::before { top: 15%; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="top">
+    <div class="logo">ETHIO JIHAD</div>
+    <div class="subtitle">የኢትዮጵያ የመገናኛ መድረክ</div>
+  </div>
+
+  <div class="art">
+    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffe8a0"/>
+          <stop offset="1" stop-color="#b88932"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M25 230 H375" stroke="#d5b86b" stroke-width="3"/>
+
+      <path d="M65 230 V130 Q65 105 90 105 Q115 105 115 130 V230"
+        fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
+
+      <path d="M45 130 Q90 65 135 130 Z"
+        fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
+
+      <path d="M90 65 V35 M82 45 L90 25 L98 45"
+        stroke="url(#gold)" stroke-width="3" fill="none"/>
+
+      <path d="M140 230 V145 Q140 70 200 55 Q260 70 260 145 V230"
+        fill="#08764e" stroke="url(#gold)" stroke-width="4"/>
+
+      <path d="M145 145 Q200 5 255 145 Z"
+        fill="#13885b" stroke="url(#gold)" stroke-width="4"/>
+
+      <path d="M200 55 V20 M191 30 L200 10 L209 30"
+        stroke="url(#gold)" stroke-width="3" fill="none"/>
+
+      <path d="M285 230 V130 Q285 105 310 105 Q335 105 335 130 V230"
+        fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
+
+      <path d="M270 130 Q310 65 350 130 Z"
+        fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
+
+      <path d="M310 65 V35 M302 45 L310 25 L318 45"
+        stroke="url(#gold)" stroke-width="3" fill="none"/>
+
+      <path d="M185 230 V175 Q200 145 215 175 V230"
+        fill="#032d21" stroke="#e6c878" stroke-width="3"/>
+
+      <g fill="#e6c878">
+        <circle cx="90" cy="155" r="7"/>
+        <circle cx="310" cy="155" r="7"/>
+        <circle cx="165" cy="125" r="5"/>
+        <circle cx="235" cy="125" r="5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="welcome">
+    <h1>እንኳን በደህና መጡ</h1>
+    <p>
+      ከሰዎች ጋር ይገናኙ፣ ማህበረሰቦችን ይቀላቀሉ
+      እና በሰላም ይወያዩ።
+    </p>
+
+    <div class="actions">
+      <button class="btn login" onclick="openForm('login')">
+        LOGIN
+      </button>
+
+      <button class="btn signup" onclick="openForm('signup')">
+        SIGN UP
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    ETHIO JIHAD © 2026
+  </div>
+
+</section>
+
+<div class="dialog" id="dialog">
+  <div class="dialog-box">
+    <h2 id="formTitle">LOGIN</h2>
+
+    <input id="name" placeholder="ስም" style="display:none">
+    <input type="email" placeholder="Email">
+    <input type="password" placeholder="Password">
+
+    <button onclick="alert('የመለያ ስርዓቱ በBackend ደረጃ ይገነባል።')">
+      CONTINUE
+    </button>
+
+    <button class="close" onclick="closeForm()">
+      CLOSE
+    </button>
+  </div>
+</div>
+
+<script>
+function openForm(type) {
+  document.getElementById("dialog").style.display = "flex";
+
+  document.getElementById("formTitle").innerText =
+    type === "login" ? "LOGIN" : "CREATE ACCOUNT";
+
+  document.getElementById("name").style.display =
+    type === "signup" ? "block" : "none";
+}
+
+function closeForm() {
+  document.getElementById("dialog").style.display = "none";
+}
+</script>
+
+</body>
+</html>
