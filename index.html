@@ -3,312 +3,475 @@
 <html lang="am">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#063d2c">
 <title>ETHIO JIHAD</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#063d2c;color:white;min-height:100vh}
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:35px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#248b62 0%,transparent 55%),linear-gradient(145deg,#031e19,#07563d 55%,#021b16)}
-.hero:before{content:"☪";position:absolute;top:23%;font-size:210px;color:#ffffff0b}
-.top,.art,.welcome,.footer{z-index:1}
-.top{width:100%}
-.logo{color:#f3d17b;font-size:29px;font-weight:900;letter-spacing:3px}
-.subtitle{font-size:13px;margin-top:9px;color:#e5e5d9}
-.art{width:100%;max-width:390px;margin:10px 0}
-.art svg{width:100%;height:auto;filter:drop-shadow(0 12px 20px #001b12)}
-.welcome{width:100%;max-width:400px;padding-bottom:20px}
-.welcome h1{color:#f5d78b;font-size:27px;margin-bottom:13px}
-.welcome p{color:#e3eee7;line-height:1.8;font-size:14px;margin-bottom:25px}
-.actions{display:flex;flex-direction:column;gap:13px}
-.btn{display:block;width:100%;padding:16px;border-radius:12px;border:2px solid #e8c66d;font-size:16px;font-weight:bold;cursor:pointer}
-.login{background:#e8c66d;color:#073d2c}
-.signup{background:transparent;color:white}
-.google{background:white;color:#173d30;border:2px solid white}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.footer{color:#b9d2c5;font-size:11px}
-.dialog{display:none;position:fixed;inset:0;z-index:5;background:#000b;justify-content:center;align-items:center;padding:20px;overflow:auto}
-.dialog-box{background:white;color:#153d2e;width:100%;max-width:380px;border-radius:16px;padding:25px;max-height:90vh;overflow:auto}
-.dialog-box h2{margin-bottom:18px}
-.dialog-box input{width:100%;padding:14px;border:1px solid #ccc;border-radius:8px;margin-bottom:12px;font-size:15px}
-.dialog-box button{width:100%;padding:14px;background:#087b55;color:white;border:0;border-radius:8px;font-weight:bold;margin-top:8px;cursor:pointer}
-.dialog-box .close{background:#ddd;color:#222}
-.dialog-box .google-dialog{background:white;color:#153d2e;border:1px solid #087b55}
-#message{font-size:13px;line-height:1.6;margin:12px 0;color:#a02}
-#dashboard{display:none;min-height:100vh;background:#063d2c;padding:30px 20px;text-align:center}
-.dashbox{max-width:500px;margin:40px auto;background:#ffffff12;padding:25px;border:1px solid #e8c66d;border-radius:16px}
-.dashbox h1{color:#f3d17b;margin-bottom:15px}
-.dashbox p{line-height:1.8;margin:12px 0}
-#logout{background:#e8c66d;color:#073d2c;border:0;padding:13px 25px;border-radius:9px;font-weight:bold;margin-top:20px}
-@media(max-height:650px){.hero{padding:18px}.art{max-width:230px}.hero:before{top:15%}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7f3;color:#173d2e}
+button,input,select{font:inherit}
+button{cursor:pointer}
+#loading{padding:40px;text-align:center}
+.hero{min-height:100vh;background:linear-gradient(145deg,#031e19,#08734e);color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
+.logo{font-size:30px;font-weight:900;color:#f3d17b;letter-spacing:2px}
+.hero p{margin:18px 0;line-height:1.8}
+.btn{padding:14px;border:0;border-radius:9px;font-weight:bold;width:100%;margin:6px 0}
+.gold{background:#e8c66d;color:#073d2c}
+.outline{background:transparent;border:2px solid #e8c66d;color:white}
+.dialog{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
+.dialog-box{background:white;padding:23px;border-radius:14px;width:100%;max-width:390px;color:#173d2e}
+.dialog-box input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+.dialog-box button{padding:13px;width:100%;margin-top:8px;border:0;border-radius:8px}
+#message{font-size:13px;margin:10px 0;color:#b00020}
+#app{display:none;min-height:100vh}
+header{background:#063d2c;color:white;padding:17px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:4}
+header strong{color:#f3d17b;font-size:19px}
+header button{background:#e8c66d;color:#063d2c;border:0;padding:9px;border-radius:7px}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+nav{width:220px;background:#0a5139;color:white;padding:12px;flex-shrink:0}
+nav button{display:block;width:100%;padding:13px;text-align:left;border:0;border-radius:7px;background:transparent;color:white;margin:3px 0}
+nav button:hover,nav button.active{background:#167c55}
+main{padding:20px;width:100%;max-width:1100px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+h2{color:#07543a;margin-bottom:15px}
+h3{margin-bottom:9px;color:#07543a}
+p{line-height:1.8}
+.card{background:white;border:1px solid #dce9df;border-radius:12px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #0033220a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.tile{background:white;border:1px solid #dce9df;border-radius:12px;padding:19px;text-align:center;cursor:pointer}
+.tile b{display:block;margin:9px 0;color:#07543a}
+.tile span{font-size:27px}
+.small{font-size:13px;color:#65786d}
+.action{background:#087b55;color:white;border:0;padding:11px 15px;border-radius:8px;margin:5px 0}
+.secondary{background:#e8f1e9;color:#07543a;border:1px solid #b8d1be;padding:10px;border-radius:8px;margin:5px}
+.lesson{padding:14px;border-bottom:1px solid #e0e8e1}
+.lesson button{background:none;border:0;color:#07543a;text-align:left;font-weight:bold}
+.arabic{font-size:25px;line-height:2.2;text-align:right;direction:rtl;margin:15px 0}
+#surahText{line-height:2.1}
+input,select{padding:12px;border:1px solid #cbd9ce;border-radius:8px;width:100%;margin:7px 0}
+.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#eef5ef;border:1px solid #cbd9ce;border-radius:8px}
+footer{text-align:center;padding:20px;color:#718277;font-size:12px}
+@media(max-width:650px){
+.layout{display:block}
+nav{width:100%;display:flex;overflow-x:auto;gap:5px}
+nav button{white-space:nowrap;width:auto;min-width:max-content}
+main{padding:13px}
+header{padding:13px}
+}
 </style>
 </head>
 <body>
 
 <section class="hero" id="welcomePage">
-  <div class="top">
-    <div class="logo">ETHIO JIHAD</div>
-    <div class="subtitle">የኢትዮጵያ የመገናኛ መድረክ</div>
+  <div class="logo">ETHIO JIHAD</div>
+  <p>የኢትዮጵያ የእስልምና ትምህርትና ሰላማዊ ውይይት መድረክ</p>
+  <p>ቁርአንን ይማሩ፣ ሐዲስን ያንብቡ፣ እውቀትን ያሳድጉ።</p>
+  <div style="width:100%;max-width:350px">
+    <button class="btn gold" onclick="openForm('login')">LOGIN</button>
+    <button class="btn outline" onclick="openForm('signup')">SIGN UP</button>
+    <button class="btn" style="background:white;color:#173d2e" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
   </div>
-
-  <div class="art">
-    <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#ffe8a0"/>
-          <stop offset="1" stop-color="#b88932"/>
-        </linearGradient>
-      </defs>
-      <path d="M25 230 H375" stroke="#d5b86b" stroke-width="3"/>
-      <path d="M65 230 V130 Q65 105 90 105 Q115 105 115 130 V230" fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M45 130 Q90 65 135 130 Z" fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M90 65 V35 M82 45 L90 25 L98 45" stroke="url(#gold)" stroke-width="3" fill="none"/>
-      <path d="M140 230 V145 Q140 70 200 55 Q260 70 260 145 V230" fill="#08764e" stroke="url(#gold)" stroke-width="4"/>
-      <path d="M145 145 Q200 5 255 145 Z" fill="#13885b" stroke="url(#gold)" stroke-width="4"/>
-      <path d="M200 55 V20 M191 30 L200 10 L209 30" stroke="url(#gold)" stroke-width="3" fill="none"/>
-      <path d="M285 230 V130 Q285 105 310 105 Q335 105 335 130 V230" fill="#0c7550" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M270 130 Q310 65 350 130 Z" fill="#13845a" stroke="url(#gold)" stroke-width="3"/>
-      <path d="M310 65 V35 M302 45 L310 25 L318 45" stroke="url(#gold)" stroke-width="3" fill="none"/>
-      <path d="M185 230 V175 Q200 145 215 175 V230" fill="#032d21" stroke="#e6c878" stroke-width="3"/>
-      <g fill="#e6c878"><circle cx="90" cy="155" r="7"/><circle cx="310" cy="155" r="7"/><circle cx="165" cy="125" r="5"/><circle cx="235" cy="125" r="5"/></g>
-    </svg>
-  </div>
-
-  <div class="welcome">
-    <h1>እንኳን በደህና መጡ</h1>
-    <p>ከሰዎች ጋር ይገናኙ፣ ማህበረሰቦችን ይቀላቀሉ እና በሰላም ይወያዩ።</p>
-    <div class="actions">
-      <button class="btn login" onclick="openForm('login')">LOGIN</button>
-      <button class="btn signup" onclick="openForm('signup')">SIGN UP</button>
-      <button class="btn google" id="googleBtn" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
-    </div>
-  </div>
-  <div class="footer">ETHIO JIHAD © 2026</div>
 </section>
 
 <div class="dialog" id="dialog">
   <div class="dialog-box">
     <h2 id="formTitle">LOGIN</h2>
     <form id="authForm">
-      <input id="name" type="text" placeholder="ሙሉ ስም" autocomplete="name" style="display:none">
-      <input id="email" type="email" placeholder="Email" autocomplete="email" required>
-      <input id="password" type="password" placeholder="Password (ቢያንስ 6 ቁምፊ)" autocomplete="current-password" minlength="6" required>
-      <button type="submit" id="submitBtn">CONTINUE</button>
+      <input id="name" placeholder="ሙሉ ስም" style="display:none">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password (6+)" minlength="6" required>
+      <button class="gold" id="submitBtn">LOGIN</button>
     </form>
-
-    <button type="button" class="google-dialog" id="googleDialogBtn" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
-
-    <p id="message" role="status"></p>
-    <button class="close" onclick="closeForm()">CLOSE</button>
+    <button class="secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
+    <p id="message"></p>
+    <button class="secondary" onclick="closeForm()">CLOSE</button>
   </div>
 </div>
 
-<section id="dashboard">
-  <div class="dashbox">
-    <h1>ETHIO JIHAD</h1>
-    <h2>እንኳን ደህና መጡ!</h2>
-    <p id="userName"></p>
-    <p id="userEmail"></p>
-    <p>የሰላማዊ ትምህርትና ውይይት መድረክ</p>
-    <button id="logout" onclick="logout()">LOG OUT</button>
+<section id="app">
+<header>
+  <strong>ETHIO JIHAD</strong>
+  <button onclick="logout()">LOG OUT</button>
+</header>
+
+<div class="layout">
+<nav>
+  <button class="active" onclick="showPage('home',this)">🏠 መነሻ</button>
+  <button onclick="showPage('quran',this)">📖 ቁርአን</button>
+  <button onclick="showPage('hadith',this)">📚 ሐዲስ</button>
+  <button onclick="showPage('aqida',this)">☪ አቂዳ</button>
+  <button onclick="showPage('fiqh',this)">🕌 ፊቅህ</button>
+  <button onclick="showPage('sira',this)">📜 ሲራ</button>
+  <button onclick="showPage('akhlaq',this)">💚 አኽላቅ</button>
+  <button onclick="showPage('history',this)">🏛️ ታሪክ</button>
+  <button onclick="showPage('quiz',this)">📝 ፈተና</button>
+  <button onclick="showPage('groups',this)">👥 Groups</button>
+  <button onclick="showPage('chat',this)">💬 Chat</button>
+  <button onclick="showPage('profile',this)">👤 Profile</button>
+</nav>
+
+<main>
+<section class="page active" id="home">
+  <h2>እንኳን ደህና መጡ!</h2>
+  <div class="card">
+    <h3 id="welcomeName">ETHIO JIHAD</h3>
+    <p id="welcomeEmail"></p>
+    <p>የእስልምና እውቀትን በሰላም፣ በምርምርና በታማኝ ምንጮች ይማሩ።</p>
+  </div>
+  <h2>የትምህርት ክፍሎች</h2>
+  <div class="grid">
+    <div class="tile" onclick="showPage('quran')"><span>📖</span><b>ቁርአን</b><small>Quran Center</small></div>
+    <div class="tile" onclick="showPage('hadith')"><span>📚</span><b>ሐዲስ</b><small>Hadith</small></div>
+    <div class="tile" onclick="showPage('aqida')"><span>☪</span><b>አቂዳ</b><small>Belief</small></div>
+    <div class="tile" onclick="showPage('fiqh')"><span>🕌</span><b>ፊቅህ</b><small>Islamic Law</small></div>
+    <div class="tile" onclick="showPage('sira')"><span>📜</span><b>ሲራ</b><small>Prophetic Biography</small></div>
+    <div class="tile" onclick="showPage('akhlaq')"><span>💚</span><b>አኽላቅ</b><small>Good Character</small></div>
+    <div class="tile" onclick="showPage('history')"><span>🏛️</span><b>ታሪክ</b><small>History</small></div>
+    <div class="tile" onclick="showPage('quiz')"><span>📝</span><b>ፈተና</b><small>Quiz</small></div>
   </div>
 </section>
 
+<section class="page" id="quran">
+  <h2>📖 ቁርአን ማዕከል</h2>
+  <div class="card">
+    <p>የቁርአን 114 ሱራዎችን በአረብኛ ከታመነ የዲጂታል ምንጭ ለማምጣት ከታች ይምረጡ።</p>
+    <select id="surahSelect"><option value="">ሱራ ይምረጡ</option></select>
+    <button class="action" onclick="loadSurah()">ሱራውን ክፈት</button>
+    <p class="small">የአረብኛ ጽሑፍ እና የእንግሊዝኛ ትርጉም ይታያሉ። የአማርኛ ትርጉም ታማኝ እና ፈቃድ ያለው ምንጭ ሲገናኝ ይጨመራል።</p>
+  </div>
+  <div class="card" id="surahText">ሱራ ለማንበብ ከላይ ይምረጡ።</div>
+</section>
+
+<section class="page" id="hadith">
+  <h2>📚 የሐዲስ ማዕከል</h2>
+  <div class="card">
+    <h3>ሐዲስ ምንድን ነው?</h3>
+    <p>ሐዲስ የነቢዩ ሙሐመድ ﷺ ንግግር፣ ተግባርና ማጽደቅ የሚያስተላልፍ የእስልምና ምንጭ ነው።</p>
+  </div>
+  <div class="card"><h3>የሐዲስ ምድቦች</h3>
+    <p>• ሰሂህ — ትክክለኛ</p>
+    <p>• ሐሰን — ጥሩ</p>
+    <p>• ደዒፍ — ደካማ</p>
+    <p>የሐዲስ ደረጃ ከምንጩና ከምሁራን ማረጋገጫ ጋር መቅረብ አለበት።</p>
+  </div>
+  <div class="card"><h3>የትምህርት ርዕሶች</h3>
+    <p>እውነተኝነት፣ ርህራሄ፣ ጎረቤትን ማክበር፣ ወላጆችን ማክበር፣ እውቀትን መፈለግ።</p>
+  </div>
+</section>
+
+<section class="page" id="aqida">
+  <h2>☪ አቂዳ — የእምነት መሠረቶች</h2>
+  <div class="card">
+    <h3>የእምነት ስድስቱ መሠረቶች</h3>
+    <p>1. በአላህ ማመን</p>
+    <p>2. በመላእክት ማመን</p>
+    <p>3. በመጻሕፍት ማመን</p>
+    <p>4. በመልእክተኞች ማመን</p>
+    <p>5. በመጨረሻው ቀን ማመን</p>
+    <p>6. በቀደር ማመን</p>
+  </div>
+</section>
+
+<section class="page" id="fiqh">
+  <h2>🕌 ፊቅህ — የእስልምና ሕግጋት</h2>
+  <div class="card"><h3>የንጽህና ትምህርት</h3><p>ወዱእ፣ ጉስል፣ ንጽህና እና የጸሎት ዝግጅት።</p></div>
+  <div class="card"><h3>የሶላት ትምህርት</h3><p>የአምስቱ የዕለት ጸሎቶች ጊዜ፣ ሁኔታና መሠረታዊ ሥርዓት።</p></div>
+  <div class="card"><h3>የጾም ትምህርት</h3><p>የረመዳን ጾም፣ የጾም ዓላማና መሠረታዊ ደንቦች።</p></div>
+  <div class="card"><h3>ዘካትና ሐጅ</h3><p>የዘካት ግዴታ፣ የሐጅ ትርጉምና መሠረታዊ ሥርዓቶች።</p></div>
+  <p class="small">የፊቅህ ልዩነቶች በታወቁ የሕግ ምሁራን ምንጮች መሠረት መገለጽ አለባቸው።</p>
+</section>
+
+<section class="page" id="sira">
+  <h2>📜 ሲራ — የነቢዩ ﷺ ታሪክ</h2>
+  <div class="card"><h3>የመካ ዘመን</h3><p>የነቢዩ ልደት፣ የመጀመሪያው ወህይ፣ የመጀመሪያዎቹ ሙስሊሞችና የዳዕዋ ታሪክ።</p></div>
+  <div class="card"><h3>ሂጅራ</h3><p>ከመካ ወደ መዲና የተደረገው ፍልሰትና በመዲና የማህበረሰብ መመስረት።</p></div>
+  <div class="card"><h3>የመዲና ዘመን</h3><p>የማህበረሰብ ግንባታ፣ የሰላም ስምምነቶችና ታሪካዊ ክስተቶች።</p></div>
+</section>
+
+<section class="page" id="akhlaq">
+  <h2>💚 አኽላቅ — መልካም ሥነ-ምግባር</h2>
+  <div class="card"><h3>መልካም ባህሪያት</h3>
+    <p>• እውነተኝነት</p><p>• ትዕግሥት</p><p>• ርህራሄ</p><p>• ፍትሕ</p><p>• ቃልን መጠበቅ</p><p>• ሌሎችን ማክበር</p>
+  </div>
+  <div class="card"><h3>ሰላማዊ አብሮነት</h3><p>ሰዎችን በእምነታቸው ወይም በማንነታቸው ሳይለዩ በፍትሕ፣ በክብርና በርህራሄ መያዝ።</p></div>
+</section>
+
+<section class="page" id="history">
+  <h2>🏛️ የእስልምና ታሪክ</h2>
+  <div class="card">
+    <h3>የራሺዱን ከሊፋዎች ዘመን</h3>
+    <p>የአቡ በክር፣ ዑመር፣ ዑስማንና ዓሊ አስተዳደር፤ የመጀመሪያዎቹ የእስልምና መንግሥታዊ እድገቶችና ታሪካዊ ለውጦች።</p>
+  </div>
+  <div class="card">
+    <h3>የኡመያድ ከሊፋነት</h3>
+    <p>የኡመያድ መንግሥት መመስረት፣ የአስተዳደር መስፋፋትና በታሪክ የተመዘገቡ ድሎች።</p>
+  </div>
+  <div class="card">
+    <h3>የአባሲድ ዘመን</h3>
+    <p>የባግዳድ እድገት፣ የሳይንስ፣ የሕክምና፣ የፍልስፍናና የትርጉም ሥራዎች።</p>
+  </div>
+  <div class="card">
+    <h3>የኦቶማን መንግሥት</h3>
+    <p>የመንግሥቱ መመስረት፣ የቁስጥንጥንያ መያዝ፣ የአስተዳደርና የባህል ታሪክ።</p>
+  </div>
+  <div class="card">
+    <h3>የአዳል ሱልጣኔትና የኢትዮጵያ ታሪክ</h3>
+    <p>የአዳል ሱልጣኔት ታሪክ፣ የ16ኛው ክፍለ ዘመን ግጭቶች፣ የአህመድ ኢብራሂም አልጋዚ ዘመቻዎችና የዘመኑ ታሪካዊ ምንጮች።</p>
+  </div>
+  <div class="card">
+    <h3>የታሪክ ጥናት መርህ</h3>
+    <p>የጦርነት ድሎችና ሽንፈቶች በታሪካዊ አውድ ይቀርባሉ። የሃይማኖት ልዩነት ሰዎችን ለመጉዳት ፈቃድ አይሰጥም። የተለያዩ ምንጮች አቀራረብ ይነጻጸራል።</p>
+  </div>
+</section>
+
+<section class="page" id="quiz">
+  <h2>📝 የእውቀት ፈተና</h2>
+  <div class="card">
+    <p id="question">የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?</p>
+    <button class="quiz-option" onclick="answer(3)">3</button>
+    <button class="quiz-option" onclick="answer(5)">5</button>
+    <button class="quiz-option" onclick="answer(7)">7</button>
+    <p id="quizResult"></p>
+    <button class="action" onclick="nextQuestion()">ቀጣይ ጥያቄ</button>
+  </div>
+</section>
+
+<section class="page" id="groups">
+  <h2>👥 የትምህርት ቡድኖች</h2>
+  <div class="card">
+    <h3>Quran Learning Group</h3>
+    <p>የቁርአን ንባብና ትምህርት ውይይት።</p>
+    <p class="small">የናሙና ገጽታ — ቡድን ገና ከDatabase ጋር አልተገናኘም።</p>
+  </div>
+  <div class="card">
+    <h3>Islamic History Group</h3>
+    <p>የታሪክ ጥናትና የምንጮች ውይይት።</p>
+  </div>
+  <div class="card">
+    <h3>Beginner Learning Group</h3>
+    <p>ለጀማሪዎች የእስልምና መሠረታዊ ትምህርቶች።</p>
+  </div>
+</section>
+
+<section class="page" id="chat">
+  <h2>💬 ETHIO JIHAD Chat</h2>
+  <div class="card">
+    <p>ይህ የቻት ገጽ የመጀመሪያ ንድፍ ነው። መልዕክቶችን በቀጥታ ለመላክ Supabase Realtime እና Database ማዋቀር ያስፈልጋል።</p>
+    <p class="small">የግል ውይይቶች የግል ናቸው። የቡድን ማስተዳደር በግልጽ ደንብና በተጠቃሚ ግንዛቤ ይከናወናል።</p>
+    <input id="chatInput" placeholder="መልዕክት ይጻፉ..." disabled>
+    <button class="action" disabled>SEND</button>
+  </div>
+</section>
+
+<section class="page" id="profile">
+  <h2>👤 Profile</h2>
+  <div class="card">
+    <h3 id="profileName">ተጠቃሚ</h3>
+    <p id="profileEmail"></p>
+    <p>ETHIO JIHAD ተማሪ መለያ</p>
+    <button class="action" onclick="logout()">LOG OUT</button>
+  </div>
+</section>
+
+<footer>ETHIO JIHAD © 2026 — Learn, Connect and Share in Peace.</footer>
+</main>
+</div>
+</section>
+
 <script>
-let supabaseClient = null;
-let currentMode = "login";
+let supabaseClient=null;
+let currentMode="login";
+let quizIndex=0;
 
-const dialog = document.getElementById("dialog");
-const message = document.getElementById("message");
-const submitBtn = document.getElementById("submitBtn");
-const googleBtn = document.getElementById("googleBtn");
-const googleDialogBtn = document.getElementById("googleDialogBtn");
+const questions=[
+ {q:"የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?",a:5},
+ {q:"የቁርአን ሱራዎች ስንት ናቸው?",a:114},
+ {q:"የእምነት መሠረቶች ስንት ናቸው?",a:6}
+];
 
-async function initialize() {
-  try {
-    const response = await fetch("/config", {cache:"no-store"});
-    if (!response.ok) throw new Error("Server configuration unavailable");
+async function initialize(){
+ try{
+  const r=await fetch("/config",{cache:"no-store"});
+  if(!r.ok)throw new Error("Configuration unavailable");
+  const c=await r.json();
+  if(!c.supabaseUrl||!c.supabaseKey)throw new Error("Missing Supabase config");
+  if(!window.supabase)throw new Error("Supabase library unavailable");
 
-    const config = await response.json();
+  supabaseClient=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);
 
-    if (!config.supabaseUrl || !config.supabaseKey) {
-      throw new Error("Supabase configuration is missing.");
-    }
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+   if(session?.user)showDashboard(session.user);
+   else if(event==="SIGNED_OUT")showWelcome();
+  });
 
-    if (!window.supabase) {
-      throw new Error("Authentication library could not load.");
-    }
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(data.session)showDashboard(data.session.user);
+ }catch(e){
+  console.error(e);
+  document.getElementById("message").textContent=
+   "የስርዓቱ ግንኙነት አልተሳካም። Refresh ያድርጉ።";
+ }
+}
 
-    supabaseClient = window.supabase.createClient(
-      config.supabaseUrl,
-      config.supabaseKey
-    );
+function openForm(type){
+ currentMode=type;
+ document.getElementById("formTitle").textContent=
+  type==="login"?"LOGIN":"CREATE ACCOUNT";
+ const n=document.getElementById("name");
+ n.style.display=type==="signup"?"block":"none";
+ n.required=type==="signup";
+ document.getElementById("submitBtn").textContent=
+  type==="login"?"LOGIN":"CREATE ACCOUNT";
+ document.getElementById("message").textContent="";
+ document.getElementById("dialog").style.display="flex";
+}
+function closeForm(){document.getElementById("dialog").style.display="none"}
 
-    supabaseClient.auth.onAuthStateChange((event, session) => {
-      if (session && session.user) {
-        showDashboard(session.user);
-      } else if (event === "SIGNED_OUT") {
-        showWelcome();
-      }
-    });
+function showWelcome(){
+ document.getElementById("app").style.display="none";
+ document.getElementById("welcomePage").style.display="flex";
+}
+function showDashboard(user){
+ document.getElementById("welcomePage").style.display="none";
+ document.getElementById("dialog").style.display="none";
+ document.getElementById("app").style.display="block";
+ const name=user.user_metadata?.full_name||user.user_metadata?.name||"ተጠቃሚ";
+ document.getElementById("welcomeName").textContent="ሰላም "+name;
+ document.getElementById("welcomeEmail").textContent=user.email||"";
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileEmail").textContent=user.email||"";
+}
 
-    const {data, error} = await supabaseClient.auth.getSession();
-    if (error) throw error;
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+}
 
-    if (data.session) showDashboard(data.session.user);
+async function googleLogin(){
+ if(!supabaseClient){alert("Supabase ገና አልተገናኘም። Refresh ያድርጉ።");return}
+ try{
+  const {error}=await supabaseClient.auth.signInWithOAuth({
+   provider:"google",
+   options:{redirectTo:window.location.origin}
+  });
+  if(error)throw error;
+ }catch(e){alert(e.message||"Google Login አልተሳካም።")}
+}
 
-  } catch (error) {
-    console.error(error);
-    message.textContent = "የስርዓቱ ግንኙነት አልተሳካም። እባክዎ በኋላ ይሞክሩ።";
+document.getElementById("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!supabaseClient){
+  document.getElementById("message").textContent="Supabase አልተገናኘም።";
+  return;
+ }
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const name=document.getElementById("name").value.trim();
+ const btn=document.getElementById("submitBtn");
+ btn.disabled=true;
+ btn.textContent="PLEASE WAIT...";
+ try{
+  if(currentMode==="signup"){
+   if(!name)throw new Error("ስምዎን ያስገቡ።");
+   const {data,error}=await supabaseClient.auth.signUp({
+    email,password,options:{data:{full_name:name}}
+   });
+   if(error)throw error;
+   if(data.session)showDashboard(data.user);
+   else document.getElementById("message").textContent=
+    "ምዝገባዎ ተሳክቷል። Email ያረጋግጡ።";
+  }else{
+   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   showDashboard(data.user);
   }
-}
-
-function openForm(type) {
-  currentMode = type;
-  document.getElementById("formTitle").textContent =
-    type === "login" ? "LOGIN" : "CREATE ACCOUNT";
-
-  document.getElementById("name").style.display =
-    type === "signup" ? "block" : "none";
-
-  document.getElementById("password").autocomplete =
-    type === "signup" ? "new-password" : "current-password";
-
-  document.getElementById("name").required = type === "signup";
-  submitBtn.textContent =
-    type === "login" ? "LOGIN" : "CREATE ACCOUNT";
-
-  message.textContent = "";
-  message.style.color = "#a02";
-  dialog.style.display = "flex";
-}
-
-function closeForm() {
-  dialog.style.display = "none";
-}
-
-function showWelcome() {
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("welcomePage").style.display = "flex";
-}
-
-function showDashboard(user) {
-  document.getElementById("welcomePage").style.display = "none";
-  dialog.style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-
-  const displayName =
-    user.user_metadata?.full_name ||
-    user.user_metadata?.name ||
-    "ተጠቃሚ";
-
-  document.getElementById("userName").textContent = "ስም: " + displayName;
-  document.getElementById("userEmail").textContent = "Email: " + (user.email || "");
-}
-
-async function googleLogin() {
-  if (!supabaseClient) {
-    alert("Supabase ገና አልተገናኘም። ገጹን Refresh ያድርጉ።");
-    return;
-  }
-
-  googleBtn.disabled = true;
-  googleDialogBtn.disabled = true;
-  googleBtn.textContent = "CONNECTING TO GOOGLE...";
-  googleDialogBtn.textContent = "CONNECTING TO GOOGLE...";
-
-  try {
-    const {error} = await supabaseClient.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin
-      }
-    });
-
-    if (error) throw error;
-
-  } catch (error) {
-    console.error(error);
-    alert(error.message || "Google Login አልተሳካም።");
-    googleBtn.disabled = false;
-    googleDialogBtn.disabled = false;
-    googleBtn.textContent = "CONTINUE WITH GOOGLE";
-    googleDialogBtn.textContent = "CONTINUE WITH GOOGLE";
-  }
-}
-
-document.getElementById("authForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  if (!supabaseClient) {
-    message.textContent = "Supabase ገና አልተገናኘም። ገጹን Refresh ያድርጉ።";
-    return;
-  }
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const name = document.getElementById("name").value.trim();
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "PLEASE WAIT...";
-  message.textContent = "";
-
-  try {
-    if (currentMode === "signup") {
-      if (!name) throw new Error("እባክዎ ስምዎን ያስገቡ።");
-
-      const {data, error} = await supabaseClient.auth.signUp({
-        email,
-        password,
-        options: {
-          data: {full_name: name}
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session) {
-        showDashboard(data.session.user);
-      } else {
-        message.style.color = "#087b55";
-        message.textContent =
-          "ምዝገባዎ ተሳክቷል። Email ይክፈቱና የማረጋገጫ መልዕክቱን ይከተሉ።";
-      }
-
-    } else {
-      const {data, error} = await supabaseClient.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-      showDashboard(data.user);
-    }
-
-  } catch (error) {
-    message.style.color = "#b00020";
-    message.textContent = error.message || "ስህተት ተፈጥሯል። እንደገና ይሞክሩ።";
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent =
-      currentMode === "login" ? "LOGIN" : "CREATE ACCOUNT";
-  }
+ }catch(err){
+  document.getElementById("message").textContent=err.message||"ስህተት ተፈጥሯል።";
+ }finally{
+  btn.disabled=false;
+  btn.textContent=currentMode==="login"?"LOGIN":"CREATE ACCOUNT";
+ }
 });
 
-async function logout() {
-  if (!supabaseClient) return;
-
-  const {error} = await supabaseClient.auth.signOut();
-
-  if (error) {
-    alert("Logout አልተሳካም። እንደገና ይሞክሩ።");
-    return;
-  }
-
-  showWelcome();
+async function logout(){
+ if(!supabaseClient)return;
+ const {error}=await supabaseClient.auth.signOut();
+ if(error){alert("Logout አልተሳካም።");return}
+ showWelcome();
 }
 
+async function setupSurahs(){
+ const select=document.getElementById("surahSelect");
+ try{
+  const r=await fetch("https://api.alquran.cloud/v1/surah");
+  const j=await r.json();
+  if(j.code!==200)throw new Error("Quran source unavailable");
+  j.data.forEach(s=>{
+   const o=document.createElement("option");
+   o.value=s.number;
+   o.textContent=s.number+". "+s.englishName+" — "+s.name;
+   select.appendChild(o);
+  });
+ }catch(e){
+  const o=document.createElement("option");
+  o.textContent="የቁርአን ምንጭ አልተገናኘም";
+  select.appendChild(o);
+ }
+}
+
+async function loadSurah(){
+ const number=document.getElementById("surahSelect").value;
+ const box=document.getElementById("surahText");
+ if(!number){box.textContent="እባክዎ ሱራ ይምረጡ።";return}
+ box.textContent="በመጫን ላይ...";
+ try{
+  const r=await fetch("https://api.alquran.cloud/v1/surah/"+number+"/editions/quran-uthmani,en.sahih");
+  const j=await r.json();
+  if(j.code!==200)throw new Error("Could not load surah");
+  const arabic=j.data[0].ayahs;
+  const english=j.data[1].ayahs;
+  box.innerHTML="";
+  const heading=document.createElement("h3");
+  heading.textContent=j.data[0].englishName+" — "+j.data[0].name;
+  box.appendChild(heading);
+  arabic.forEach((a,i)=>{
+   const ar=document.createElement("p");
+   ar.className="arabic";
+   ar.textContent=a.text+" ۞ "+a.numberInSurah;
+   const en=document.createElement("p");
+   en.textContent=english[i]?.text||"";
+   en.style.marginBottom="18px";
+   box.append(ar,en);
+  });
+ }catch(e){
+  box.textContent="ሱራውን ማምጣት አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።";
+ }
+}
+
+function answer(value){
+ const result=document.getElementById("quizResult");
+ if(value===questions[quizIndex].a){
+  result.textContent="ትክክል! ጥሩ ስራ።";
+  result.style.color="green";
+ }else{
+  result.textContent="ትክክለኛው መልስ "+questions[quizIndex].a+" ነው።";
+  result.style.color="#a02";
+ }
+}
+function nextQuestion(){
+ quizIndex=(quizIndex+1)%questions.length;
+ document.getElementById("question").textContent=questions[quizIndex].q;
+ document.getElementById("quizResult").textContent="";
+}
+
+setupSurahs();
 initialize();
 </script>
 </body>
