@@ -26,6 +26,8 @@ body{font-family:Arial,sans-serif;background:#063d2c;color:white;min-height:100v
 .btn{display:block;width:100%;padding:16px;border-radius:12px;border:2px solid #e8c66d;font-size:16px;font-weight:bold;cursor:pointer}
 .login{background:#e8c66d;color:#073d2c}
 .signup{background:transparent;color:white}
+.google{background:white;color:#173d30;border:2px solid white}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 .footer{color:#b9d2c5;font-size:11px}
 .dialog{display:none;position:fixed;inset:0;z-index:5;background:#000b;justify-content:center;align-items:center;padding:20px;overflow:auto}
 .dialog-box{background:white;color:#153d2e;width:100%;max-width:380px;border-radius:16px;padding:25px;max-height:90vh;overflow:auto}
@@ -79,6 +81,7 @@ body{font-family:Arial,sans-serif;background:#063d2c;color:white;min-height:100v
     <div class="actions">
       <button class="btn login" onclick="openForm('login')">LOGIN</button>
       <button class="btn signup" onclick="openForm('signup')">SIGN UP</button>
+      <button class="btn google" id="googleBtn" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
     </div>
   </div>
   <div class="footer">ETHIO JIHAD © 2026</div>
@@ -116,6 +119,7 @@ let currentMode = "login";
 const dialog = document.getElementById("dialog");
 const message = document.getElementById("message");
 const submitBtn = document.getElementById("submitBtn");
+const googleBtn = document.getElementById("googleBtn");
 
 async function initialize() {
   try {
@@ -125,17 +129,25 @@ async function initialize() {
     const config = await response.json();
 
     if (!config.supabaseUrl || !config.supabaseKey) {
-      throw new Error("Supabase configuration is missing. Contact the administrator.");
+      throw new Error("Supabase configuration is missing.");
     }
 
     if (!window.supabase) {
-      throw new Error("Authentication library could not load. Check your internet connection.");
+      throw new Error("Authentication library could not load.");
     }
 
     supabaseClient = window.supabase.createClient(
       config.supabaseUrl,
       config.supabaseKey
     );
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      if (session && session.user) {
+        showDashboard(session.user);
+      } else if (event === "SIGNED_OUT") {
+        showWelcome();
+      }
+    });
 
     const {data, error} = await supabaseClient.auth.getSession();
     if (error) throw error;
@@ -160,10 +172,11 @@ function openForm(type) {
     type === "signup" ? "new-password" : "current-password";
 
   document.getElementById("name").required = type === "signup";
-  document.getElementById("submitBtn").textContent =
+  submitBtn.textContent =
     type === "login" ? "LOGIN" : "CREATE ACCOUNT";
 
   message.textContent = "";
+  message.style.color = "#a02";
   dialog.style.display = "flex";
 }
 
@@ -171,14 +184,50 @@ function closeForm() {
   dialog.style.display = "none";
 }
 
+function showWelcome() {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("welcomePage").style.display = "flex";
+}
+
 function showDashboard(user) {
   document.getElementById("welcomePage").style.display = "none";
   dialog.style.display = "none";
   document.getElementById("dashboard").style.display = "block";
 
-  const displayName = user.user_metadata?.full_name || "ተጠቃሚ";
+  const displayName =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    "ተጠቃሚ";
+
   document.getElementById("userName").textContent = "ስም: " + displayName;
-  document.getElementById("userEmail").textContent = "Email: " + user.email;
+  document.getElementById("userEmail").textContent = "Email: " + (user.email || "");
+}
+
+async function googleLogin() {
+  if (!supabaseClient) {
+    alert("Supabase ገና አልተገናኘም። ገጹን Refresh ያድርጉ።");
+    return;
+  }
+
+  googleBtn.disabled = true;
+  googleBtn.textContent = "CONNECTING TO GOOGLE...";
+
+  try {
+    const {error} = await supabaseClient.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) throw error;
+
+  } catch (error) {
+    console.error(error);
+    alert(error.message || "Google Login አልተሳካም።");
+    googleBtn.disabled = false;
+    googleBtn.textContent = "CONTINUE WITH GOOGLE";
+  }
 }
 
 document.getElementById("authForm").addEventListener("submit", async function(event) {
@@ -249,8 +298,7 @@ async function logout() {
     return;
   }
 
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("welcomePage").style.display = "flex";
+  showWelcome();
 }
 
 initialize();
