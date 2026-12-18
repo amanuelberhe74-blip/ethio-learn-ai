@@ -53,12 +53,35 @@ p{line-height:1.8}
 input,select{padding:12px;border:1px solid #cbd9ce;border-radius:8px;width:100%;margin:7px 0}
 .quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#eef5ef;border:1px solid #cbd9ce;border-radius:8px}
 footer{text-align:center;padding:20px;color:#718277;font-size:12px}
+
+/* ETHIO JIHAD GROUP CHAT */
+.chat-shell{background:#eaf2ec;border:1px solid #d4e4d8;border-radius:12px;overflow:hidden}
+.chat-top{background:#07543a;color:white;padding:13px}
+.chat-top h3{color:#f3d17b;margin:0 0 4px}
+.chat-status{font-size:12px;color:#e2f2e7}
+#chatMessages{height:55vh;min-height:300px;max-height:650px;overflow-y:auto;padding:12px;background:#edf4ee}
+.chat-message{background:white;border:1px solid #dce9df;border-radius:10px;padding:10px 12px;margin:9px 0;max-width:90%;overflow-wrap:anywhere}
+.chat-message.mine{margin-left:auto;background:#e0f2e4;border-color:#b9d9c1}
+.chat-sender{font-weight:bold;color:#07543a;font-size:13px;margin-bottom:4px}
+.chat-time{font-size:11px;color:#78877d;margin-top:7px}
+.chat-body{white-space:pre-wrap;line-height:1.55}
+.chat-media{display:block;max-width:100%;max-height:300px;border-radius:8px;margin-top:8px}
+.chat-compose{padding:12px;background:white;border-top:1px solid #dce9df}
+.chat-compose textarea{width:100%;min-height:65px;resize:vertical;border:1px solid #cbd9ce;border-radius:8px;padding:11px;font:inherit}
+.chat-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.chat-tools button{border:0;border-radius:8px;padding:10px 13px;background:#087b55;color:white}
+.chat-tools button:disabled{opacity:.5}
+.chat-tools .file-button{background:#e8f1e9;color:#07543a;border:1px solid #b8d1be}
+#chatFile{display:none}
+#chatNotice{font-size:13px;margin:8px 0;color:#07543a}
+#chatPreview{font-size:12px;color:#65786d;margin-top:5px}
 @media(max-width:650px){
 .layout{display:block}
 nav{width:100%;display:flex;overflow-x:auto;gap:5px}
 nav button{white-space:nowrap;width:auto;min-width:max-content}
 main{padding:13px}
 header{padding:13px}
+.chat-message{max-width:96%}
 }
 </style>
 </head>
@@ -146,32 +169,14 @@ header{padding:13px}
 
 <section class="page" id="hadith">
   <h2>📚 የሐዲስ ማዕከል</h2>
-  <div class="card">
-    <h3>ሐዲስ ምንድን ነው?</h3>
-    <p>ሐዲስ የነቢዩ ሙሐመድ ﷺ ንግግር፣ ተግባርና ማጽደቅ የሚያስተላልፍ የእስልምና ምንጭ ነው።</p>
-  </div>
-  <div class="card"><h3>የሐዲስ ምድቦች</h3>
-    <p>• ሰሂህ — ትክክለኛ</p>
-    <p>• ሐሰን — ጥሩ</p>
-    <p>• ደዒፍ — ደካማ</p>
-    <p>የሐዲስ ደረጃ ከምንጩና ከምሁራን ማረጋገጫ ጋር መቅረብ አለበት።</p>
-  </div>
-  <div class="card"><h3>የትምህርት ርዕሶች</h3>
-    <p>እውነተኝነት፣ ርህራሄ፣ ጎረቤትን ማክበር፣ ወላጆችን ማክበር፣ እውቀትን መፈለግ።</p>
-  </div>
+  <div class="card"><h3>ሐዲስ ምንድን ነው?</h3><p>ሐዲስ የነቢዩ ሙሐመድ ﷺ ንግግር፣ ተግባርና ማጽደቅ የሚያስተላልፍ የእስልምና ምንጭ ነው።</p></div>
+  <div class="card"><h3>የሐዲስ ምድቦች</h3><p>• ሰሂህ — ትክክለኛ</p><p>• ሐሰን — ጥሩ</p><p>• ደዒፍ — ደካማ</p><p>የሐዲስ ደረጃ ከምንጩና ከምሁራን ማረጋገጫ ጋር መቅረብ አለበት።</p></div>
+  <div class="card"><h3>የትምህርት ርዕሶች</h3><p>እውነተኝነት፣ ርህራሄ፣ ጎረቤትን ማክበር፣ ወላጆችን ማክበር፣ እውቀትን መፈለግ።</p></div>
 </section>
 
 <section class="page" id="aqida">
   <h2>☪ አቂዳ — የእምነት መሠረቶች</h2>
-  <div class="card">
-    <h3>የእምነት ስድስቱ መሠረቶች</h3>
-    <p>1. በአላህ ማመን</p>
-    <p>2. በመላእክት ማመን</p>
-    <p>3. በመጻሕፍት ማመን</p>
-    <p>4. በመልእክተኞች ማመን</p>
-    <p>5. በመጨረሻው ቀን ማመን</p>
-    <p>6. በቀደር ማመን</p>
-  </div>
+  <div class="card"><h3>የእምነት ስድስቱ መሠረቶች</h3><p>1. በአላህ ማመን</p><p>2. በመላእክት ማመን</p><p>3. በመጻሕፍት ማመን</p><p>4. በመልእክተኞች ማመን</p><p>5. በመጨረሻው ቀን ማመን</p><p>6. በቀደር ማመን</p></div>
 </section>
 
 <section class="page" id="fiqh">
@@ -192,38 +197,18 @@ header{padding:13px}
 
 <section class="page" id="akhlaq">
   <h2>💚 አኽላቅ — መልካም ሥነ-ምግባር</h2>
-  <div class="card"><h3>መልካም ባህሪያት</h3>
-    <p>• እውነተኝነት</p><p>• ትዕግሥት</p><p>• ርህራሄ</p><p>• ፍትሕ</p><p>• ቃልን መጠበቅ</p><p>• ሌሎችን ማክበር</p>
-  </div>
+  <div class="card"><h3>መልካም ባህሪያት</h3><p>• እውነተኝነት</p><p>• ትዕግሥት</p><p>• ርህራሄ</p><p>• ፍትሕ</p><p>• ቃልን መጠበቅ</p><p>• ሌሎችን ማክበር</p></div>
   <div class="card"><h3>ሰላማዊ አብሮነት</h3><p>ሰዎችን በእምነታቸው ወይም በማንነታቸው ሳይለዩ በፍትሕ፣ በክብርና በርህራሄ መያዝ።</p></div>
 </section>
 
 <section class="page" id="history">
   <h2>🏛️ የእስልምና ታሪክ</h2>
-  <div class="card">
-    <h3>የራሺዱን ከሊፋዎች ዘመን</h3>
-    <p>የአቡ በክር፣ ዑመር፣ ዑስማንና ዓሊ አስተዳደር፤ የመጀመሪያዎቹ የእስልምና መንግሥታዊ እድገቶችና ታሪካዊ ለውጦች።</p>
-  </div>
-  <div class="card">
-    <h3>የኡመያድ ከሊፋነት</h3>
-    <p>የኡመያድ መንግሥት መመስረት፣ የአስተዳደር መስፋፋትና በታሪክ የተመዘገቡ ድሎች።</p>
-  </div>
-  <div class="card">
-    <h3>የአባሲድ ዘመን</h3>
-    <p>የባግዳድ እድገት፣ የሳይንስ፣ የሕክምና፣ የፍልስፍናና የትርጉም ሥራዎች።</p>
-  </div>
-  <div class="card">
-    <h3>የኦቶማን መንግሥት</h3>
-    <p>የመንግሥቱ መመስረት፣ የቁስጥንጥንያ መያዝ፣ የአስተዳደርና የባህል ታሪክ።</p>
-  </div>
-  <div class="card">
-    <h3>የአዳል ሱልጣኔትና የኢትዮጵያ ታሪክ</h3>
-    <p>የአዳል ሱልጣኔት ታሪክ፣ የ16ኛው ክፍለ ዘመን ግጭቶች፣ የአህመድ ኢብራሂም አልጋዚ ዘመቻዎችና የዘመኑ ታሪካዊ ምንጮች።</p>
-  </div>
-  <div class="card">
-    <h3>የታሪክ ጥናት መርህ</h3>
-    <p>የጦርነት ድሎችና ሽንፈቶች በታሪካዊ አውድ ይቀርባሉ። የሃይማኖት ልዩነት ሰዎችን ለመጉዳት ፈቃድ አይሰጥም። የተለያዩ ምንጮች አቀራረብ ይነጻጸራል።</p>
-  </div>
+  <div class="card"><h3>የራሺዱን ከሊፋዎች ዘመን</h3><p>የአቡ በክር፣ ዑመር፣ ዑስማንና ዓሊ አስተዳደር፤ የመጀመሪያዎቹ የእስልምና መንግሥታዊ እድገቶችና ታሪካዊ ለውጦች።</p></div>
+  <div class="card"><h3>የኡመያድ ከሊፋነት</h3><p>የኡመያድ መንግሥት መመስረት፣ የአስተዳደር መስፋፋትና በታሪክ የተመዘገቡ ድሎች።</p></div>
+  <div class="card"><h3>የአባሲድ ዘመን</h3><p>የባግዳድ እድገት፣ የሳይንስ፣ የሕክምና፣ የፍልስፍናና የትርጉም ሥራዎች።</p></div>
+  <div class="card"><h3>የኦቶማን መንግሥት</h3><p>የመንግሥቱ መመስረት፣ የቁስጥንጥንያ መያዝ፣ የአስተዳደርና የባህል ታሪክ።</p></div>
+  <div class="card"><h3>የአዳል ሱልጣኔትና የኢትዮጵያ ታሪክ</h3><p>የአዳል ሱልጣኔት ታሪክ፣ የ16ኛው ክፍለ ዘመን ግጭቶች፣ የአህመድ ኢብራሂም አልጋዚ ዘመቻዎችና የዘመኑ ታሪካዊ ምንጮች።</p></div>
+  <div class="card"><h3>የታሪክ ጥናት መርህ</h3><p>የጦርነት ድሎችና ሽንፈቶች በታሪካዊ አውድ ይቀርባሉ። የሃይማኖት ልዩነት ሰዎችን ለመጉዳት ፈቃድ አይሰጥም። የተለያዩ ምንጮች አቀራረብ ይነጻጸራል።</p></div>
 </section>
 
 <section class="page" id="quiz">
@@ -240,28 +225,35 @@ header{padding:13px}
 
 <section class="page" id="groups">
   <h2>👥 የትምህርት ቡድኖች</h2>
-  <div class="card">
-    <h3>Quran Learning Group</h3>
-    <p>የቁርአን ንባብና ትምህርት ውይይት።</p>
-    <p class="small">የናሙና ገጽታ — ቡድን ገና ከDatabase ጋር አልተገናኘም።</p>
-  </div>
-  <div class="card">
-    <h3>Islamic History Group</h3>
-    <p>የታሪክ ጥናትና የምንጮች ውይይት።</p>
-  </div>
-  <div class="card">
-    <h3>Beginner Learning Group</h3>
-    <p>ለጀማሪዎች የእስልምና መሠረታዊ ትምህርቶች።</p>
-  </div>
+  <div class="card"><h3>Quran Learning Group</h3><p>የቁርአን ንባብና ትምህርት ውይይት።</p><p class="small">የናሙና ገጽታ — ቡድን ገና ከDatabase ጋር አልተገናኘም።</p></div>
+  <div class="card"><h3>Islamic History Group</h3><p>የታሪክ ጥናትና የምንጮች ውይይት።</p></div>
+  <div class="card"><h3>Beginner Learning Group</h3><p>ለጀማሪዎች የእስልምና መሠረታዊ ትምህርቶች።</p></div>
 </section>
 
+<!-- SHARED TELEGRAM GROUP CHAT -->
 <section class="page" id="chat">
-  <h2>💬 ETHIO JIHAD Chat</h2>
-  <div class="card">
-    <p>ይህ የቻት ገጽ የመጀመሪያ ንድፍ ነው። መልዕክቶችን በቀጥታ ለመላክ Supabase Realtime እና Database ማዋቀር ያስፈልጋል።</p>
-    <p class="small">የግል ውይይቶች የግል ናቸው። የቡድን ማስተዳደር በግልጽ ደንብና በተጠቃሚ ግንዛቤ ይከናወናል።</p>
-    <input id="chatInput" placeholder="መልዕክት ይጻፉ..." disabled>
-    <button class="action" disabled>SEND</button>
+  <h2>💬 ETHIO JIHAD Group Chat</h2>
+  <div class="chat-shell">
+    <div class="chat-top">
+      <h3>ETHIO JIHAD OFFICIAL GROUP</h3>
+      <div class="chat-status" id="chatStatus">ቻቱን በማገናኘት ላይ...</div>
+    </div>
+    <div id="chatMessages" aria-live="polite">
+      <p class="small">መልዕክቶች በመጫን ላይ...</p>
+    </div>
+    <div class="chat-compose">
+      <textarea id="chatInput" maxlength="4000" placeholder="መልዕክት ይጻፉ..."></textarea>
+      <input id="chatFile" type="file" accept="image/*,video/*,audio/*">
+      <div id="chatPreview"></div>
+      <div class="chat-tools">
+        <button class="file-button" type="button" onclick="document.getElementById('chatFile').click()">📎 Photo / Video / Audio</button>
+        <button type="button" id="sendChatBtn" onclick="sendChatMessage()">SEND</button>
+        <button class="file-button" type="button" id="recordBtn" onclick="toggleVoiceRecording()">🎙️ Record Voice</button>
+        <button class="file-button" type="button" onclick="loadChatMessages()">↻ Refresh</button>
+      </div>
+      <p id="chatNotice" role="status">መልዕክቶች ከTelegram ግሩፕ ጋር ይጋራሉ።</p>
+      <p class="small">የሚላኩ ፋይሎች ከ15MB በታች መሆን አለባቸው። የሰላማዊ ውይይት ደንቦችን ይከተሉ።</p>
+    </div>
   </div>
 </section>
 
@@ -284,6 +276,13 @@ header{padding:13px}
 let supabaseClient=null;
 let currentMode="login";
 let quizIndex=0;
+let chatPollTimer=null;
+let chatLoading=false;
+let chatSending=false;
+let voiceRecorder=null;
+let voiceChunks=[];
+let voiceStream=null;
+let chatMediaUrls=new Map();
 
 const questions=[
  {q:"የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?",a:5},
@@ -331,6 +330,7 @@ function openForm(type){
 function closeForm(){document.getElementById("dialog").style.display="none"}
 
 function showWelcome(){
+ stopChatPolling();
  document.getElementById("app").style.display="none";
  document.getElementById("welcomePage").style.display="flex";
 }
@@ -352,6 +352,13 @@ function showPage(id,button){
  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  if(button)button.classList.add("active");
  window.scrollTo(0,0);
+
+ if(id==="chat"){
+  startChatPolling();
+  loadChatMessages();
+ }else{
+  stopChatPolling();
+ }
 }
 
 async function googleLogin(){
@@ -402,9 +409,293 @@ document.getElementById("authForm").addEventListener("submit",async e=>{
 
 async function logout(){
  if(!supabaseClient)return;
+ stopChatPolling();
  const {error}=await supabaseClient.auth.signOut();
  if(error){alert("Logout አልተሳካም።");return}
  showWelcome();
+}
+
+async function getChatToken(){
+ if(!supabaseClient)throw new Error("Supabase አልተገናኘም።");
+ const {data,error}=await supabaseClient.auth.getSession();
+ if(error)throw error;
+ const token=data.session?.access_token;
+ if(!token)throw new Error("እባክዎ Login ያድርጉ።");
+ return token;
+}
+
+async function chatFetch(url,options={}){
+ const token=await getChatToken();
+ const headers={
+  ...(options.headers||{}),
+  "Authorization":"Bearer "+token
+ };
+ return fetch(url,{...options,headers,cache:"no-store"});
+}
+
+function setChatNotice(text,isError=false){
+ const el=document.getElementById("chatNotice");
+ el.textContent=text;
+ el.style.color=isError?"#b00020":"#07543a";
+}
+
+function startChatPolling(){
+ if(chatPollTimer)return;
+ chatPollTimer=setInterval(()=>{
+  if(document.getElementById("chat").classList.contains("active")){
+   loadChatMessages();
+  }
+ },5000);
+}
+function stopChatPolling(){
+ if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null}
+}
+
+async function loadChatMessages(){
+ if(chatLoading||!supabaseClient)return;
+ chatLoading=true;
+ const box=document.getElementById("chatMessages");
+ const wasNearBottom=box.scrollHeight-box.scrollTop-box.clientHeight<100;
+ try{
+  const r=await chatFetch("/api/chat/messages");
+  if(!r.ok){
+   if(r.status===401)throw new Error("የLogin ጊዜዎ አብቅቷል። እንደገና Login ያድርጉ።");
+   throw new Error("መልዕክቶችን ማምጣት አልተቻለም።");
+  }
+  const result=await r.json();
+  const messages=Array.isArray(result.messages)?result.messages:[];
+  renderChatMessages(messages);
+  document.getElementById("chatStatus").textContent="🟢 Connected — Telegram Group";
+  if(wasNearBottom)box.scrollTop=box.scrollHeight;
+ }catch(e){
+  console.error("Chat load:",e);
+  document.getElementById("chatStatus").textContent="🔴 Connection problem";
+  setChatNotice(e.message||"Chat አልተገናኘም።",true);
+ }finally{
+  chatLoading=false;
+ }
+}
+
+function renderChatMessages(messages){
+ const box=document.getElementById("chatMessages");
+ box.replaceChildren();
+
+ if(!messages.length){
+  const empty=document.createElement("p");
+  empty.className="small";
+  empty.textContent="ገና ምንም መልዕክት የለም። የመጀመሪያውን መልዕክት ይላኩ።";
+  box.appendChild(empty);
+  return;
+ }
+
+ messages.forEach(m=>{
+  const item=document.createElement("div");
+  item.className="chat-message";
+
+  const sender=document.createElement("div");
+  sender.className="chat-sender";
+  sender.textContent=m.sender_name||"ETHIO JIHAD User";
+
+  const body=document.createElement("div");
+  body.className="chat-body";
+  if(m.message_text){
+   body.textContent=m.message_text;
+  }else if(m.caption){
+   body.textContent=m.caption;
+  }
+
+  item.appendChild(sender);
+  if(body.textContent)item.appendChild(body);
+
+  if(m.media_type){
+   const mediaBox=document.createElement("div");
+   mediaBox.textContent="📎 Media loading...";
+   mediaBox.className="small";
+   item.appendChild(mediaBox);
+   loadChatMedia(m,mediaBox);
+  }
+
+  const time=document.createElement("div");
+  time.className="chat-time";
+  const date=m.created_at?new Date(m.created_at):null;
+  time.textContent=date&&!isNaN(date) ? date.toLocaleString() : "";
+  item.appendChild(time);
+  box.appendChild(item);
+ });
+}
+
+async function loadChatMedia(message,container){
+ const id=message.id;
+ if(!id)return;
+ try{
+  let url=chatMediaUrls.get(String(id));
+  if(!url){
+   const r=await chatFetch("/api/chat/media/"+encodeURIComponent(id));
+   if(!r.ok)throw new Error("Media unavailable");
+   const blob=await r.blob();
+   url=URL.createObjectURL(blob);
+   chatMediaUrls.set(String(id),url);
+  }
+
+  let el;
+  const type=(message.media_type||"").toLowerCase();
+  if(type==="photo"||type==="image"){
+   el=document.createElement("img");
+   el.alt="Chat image";
+  }else if(type==="video"){
+   el=document.createElement("video");
+   el.controls=true;
+   el.playsInline=true;
+  }else if(type==="voice"||type==="audio"){
+   el=document.createElement("audio");
+   el.controls=true;
+  }else{
+   container.textContent="ይህ የሚዲያ አይነት አይደገፍም።";
+   return;
+  }
+  el.src=url;
+  el.className="chat-media";
+  container.replaceChildren(el);
+ }catch(e){
+  console.error("Media load:",e);
+  container.textContent="ሚዲያውን ማምጣት አልተቻለም።";
+ }
+}
+
+document.getElementById("chatFile").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ const preview=document.getElementById("chatPreview");
+ if(!file){preview.textContent="";return}
+ if(file.size>15*1024*1024){
+  preview.textContent="ፋይሉ ከ15MB በላይ ነው።";
+  e.target.value="";
+  return;
+ }
+ preview.textContent="የተመረጠው ፋይል፦ "+file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
+});
+
+function fileToDataUrl(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>resolve(reader.result);
+  reader.onerror=()=>reject(new Error("ፋይሉን ማንበብ አልተቻለም።"));
+  reader.readAsDataURL(file);
+ });
+}
+
+function detectMediaType(file){
+ if(file.type.startsWith("image/"))return "photo";
+ if(file.type.startsWith("video/"))return "video";
+ if(file.type.startsWith("audio/"))return "voice";
+ throw new Error("Photo፣ Video ወይም Audio ብቻ ይምረጡ።");
+}
+
+async function sendChatMessage(){
+ if(chatSending)return;
+ const input=document.getElementById("chatInput");
+ const fileInput=document.getElementById("chatFile");
+ const file=fileInput.files[0];
+ const textValue=input.value.trim();
+
+ if(!textValue&&!file){
+  setChatNotice("መልዕክት ወይም ፋይል ያስገቡ።",true);
+  return;
+ }
+
+ const btn=document.getElementById("sendChatBtn");
+ chatSending=true;
+ btn.disabled=true;
+ btn.textContent="SENDING...";
+ try{
+  let payload;
+  if(file){
+   if(file.size>15*1024*1024)throw new Error("ፋይሉ ከ15MB በላይ ነው።");
+   payload={
+    type:detectMediaType(file),
+    text:textValue,
+    mimeType:file.type||"application/octet-stream",
+    data:await fileToDataUrl(file)
+   };
+  }else{
+   payload={type:"text",text:textValue};
+  }
+
+  const r=await chatFetch("/api/chat/send",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const result=await r.json().catch(()=>({}));
+  if(!r.ok||result.success!==true){
+   throw new Error(result.error||result.message||"መልዕክቱ አልተላከም።");
+  }
+
+  input.value="";
+  fileInput.value="";
+  document.getElementById("chatPreview").textContent="";
+  setChatNotice("መልዕክቱ ተልኳል።");
+  await loadChatMessages();
+ }catch(e){
+  console.error("Chat send:",e);
+  setChatNotice(e.message||"መልዕክቱን መላክ አልተቻለም።",true);
+ }finally{
+  chatSending=false;
+  btn.disabled=false;
+  btn.textContent="SEND";
+ }
+}
+
+document.getElementById("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){
+  e.preventDefault();
+  sendChatMessage();
+ }
+});
+
+async function toggleVoiceRecording(){
+ const btn=document.getElementById("recordBtn");
+ if(voiceRecorder&&voiceRecorder.state==="recording"){
+  voiceRecorder.stop();
+  btn.textContent="🎙️ Record Voice";
+  return;
+ }
+
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+   throw new Error("ይህ Browser የVoice Recording ድጋፍ የለውም።");
+  }
+  voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  voiceChunks=[];
+  voiceRecorder=new MediaRecorder(voiceStream);
+  voiceRecorder.ondataavailable=e=>{
+   if(e.data&&e.data.size)voiceChunks.push(e.data);
+  };
+  voiceRecorder.onstop=async()=>{
+   try{
+    const blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});
+    if(blob.size>15*1024*1024)throw new Error("የVoice ፋይሉ ከ15MB በላይ ነው።");
+    const ext=blob.type.includes("ogg")?"ogg":blob.type.includes("mp4")?"m4a":"webm";
+    const file=new File([blob],"voice-message."+ext,{type:blob.type});
+    const transfer=new DataTransfer();
+    transfer.items.add(file);
+    document.getElementById("chatFile").files=transfer.files;
+    document.getElementById("chatPreview").textContent="Voice message ተቀርጿል። SEND ይጫኑ።";
+    setChatNotice("Voice ተቀርጿል። ለመላክ SEND ይጫኑ።");
+   }catch(err){
+    setChatNotice(err.message,true);
+   }finally{
+    if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());
+    voiceStream=null;
+   }
+  };
+  voiceRecorder.start();
+  btn.textContent="⏹ Stop Recording";
+  setChatNotice("Voice በመቅረጽ ላይ ነው።");
+ }catch(e){
+  if(voiceStream)voiceStream.getTracks().forEach(t=>t.stop());
+  voiceStream=null;
+  setChatNotice(e.message||"Voice recording አልተሳካም።",true);
+ }
 }
 
 async function setupSurahs(){
