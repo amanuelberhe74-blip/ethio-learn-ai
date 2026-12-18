@@ -5,8 +5,6 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 10000;
 
-app.use(express.json({ limit: "22mb" }));
-
 // =====================================
 // ENVIRONMENT VARIABLES
 // =====================================
@@ -16,14 +14,17 @@ const SUPABASE_PUBLIC_KEY = process.env.SUPABASE_PUBLISHABLE_KEY;
 
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
-
-// Add this in Render after finding the Group ID.
-const TELEGRAM_GROUP_ID = process.env.TELEGRAM_GROUP_ID || "";
+const TELEGRAM_GROUP_ID = String(
+  process.env.TELEGRAM_GROUP_ID || ""
+).trim();
 
 const APP_URL = "https://ethio-learn-ai.onrender.com";
 
+// Allow base64 uploads up to approximately 15 MB.
+app.use(express.json({ limit: "22mb" }));
+
 // =====================================
-// SUPABASE DATABASE
+// SUPABASE DATABASE REQUEST
 // =====================================
 async function dbRequest(endpoint, options = {}) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
@@ -46,7 +47,7 @@ async function dbRequest(endpoint, options = {}) {
   const result = await response.text();
 
   if (!response.ok) {
-    throw new Error(result || "Database error");
+    throw new Error(result || "Supabase database error");
   }
 
   return result ? JSON.parse(result) : [];
@@ -56,9 +57,15 @@ async function dbRequest(endpoint, options = {}) {
 // VERIFY WEBSITE USER
 // =====================================
 async function verifyUser(req) {
+  if (!SUPABASE_URL || !SUPABASE_PUBLIC_KEY) {
+    return null;
+  }
+
   const auth = req.headers.authorization || "";
 
-  if (!auth.startsWith("Bearer ")) return null;
+  if (!auth.startsWith("Bearer ")) {
+    return null;
+  }
 
   const response = await fetch(
     `${SUPABASE_URL}/auth/v1/user`,
@@ -70,13 +77,15 @@ async function verifyUser(req) {
     }
   );
 
-  if (!response.ok) return null;
+  if (!response.ok) {
+    return null;
+  }
 
   return response.json();
 }
 
 // =====================================
-// SAVE CHAT MESSAGE
+// SAVE MESSAGE TO SUPABASE
 // =====================================
 async function saveMessage(
   chatId,
@@ -104,11 +113,11 @@ async function saveMessage(
 }
 
 // =====================================
-// TELEGRAM API
+// TELEGRAM BOT API
 // =====================================
 async function telegram(method, body) {
   if (!BOT_TOKEN) {
-    throw new Error("Telegram bot token is missing");
+    throw new Error("TELEGRAM_BOT_TOKEN is missing");
   }
 
   const response = await fetch(
@@ -126,7 +135,7 @@ async function telegram(method, body) {
 
   if (!result.ok) {
     throw new Error(
-      result.description || "Telegram error"
+      result.description || "Telegram API error"
     );
   }
 
@@ -134,33 +143,24 @@ async function telegram(method, body) {
 }
 
 // =====================================
-// GET GROUP ID
+// FIXED TELEGRAM GROUP ID
 // =====================================
-async function getGroupId() {
-  // Use fixed group ID when configured.
-  if (TELEGRAM_GROUP_ID) {
-    return TELEGRAM_GROUP_ID;
+function getGroupId() {
+  if (!TELEGRAM_GROUP_ID) {
+    throw new Error("TELEGRAM_GROUP_ID is not configured");
   }
 
-  // Otherwise use the latest saved Telegram group.
-  const rows = await dbRequest(
-    "chat_messages?select=telegram_chat_id&order=created_at.desc&limit=1"
-  );
-
-  return rows.length
-    ? rows[0].telegram_chat_id
-    : null;
+  return TELEGRAM_GROUP_ID;
 }
 
 // =====================================
-// INCOMING MEDIA
+// DETECT INCOMING MEDIA
 // =====================================
 function getIncomingMedia(message) {
   if (message.photo?.length) {
     return {
       type: "photo",
-      fileId:
-        message.photo[message.photo.length - 1].file_id,
+      fileId: message.photo[message.photo.length - 1].file_id,
       mimeType: "image/jpeg"
     };
   }
@@ -169,8 +169,7 @@ function getIncomingMedia(message) {
     return {
       type: "video",
       fileId: message.video.file_id,
-      mimeType:
-        message.video.mime_type || "video/mp4"
+      mimeType: message.video.mime_type || "video/mp4"
     };
   }
 
@@ -178,8 +177,7 @@ function getIncomingMedia(message) {
     return {
       type: "voice",
       fileId: message.voice.file_id,
-      mimeType:
-        message.voice.mime_type || "audio/ogg"
+      mimeType: message.voice.mime_type || "audio/ogg"
     };
   }
 
@@ -187,7 +185,7 @@ function getIncomingMedia(message) {
 }
 
 // =====================================
-// PUBLIC CONFIGURATION
+// PUBLIC SUPABASE CONFIGURATION
 // =====================================
 app.get("/config", (req, res) => {
   res.setHeader("Cache-Control", "no-store");
@@ -209,71 +207,64 @@ app.get("/health", (req, res) => {
 });
 
 // =====================================
-// TELEGRAM -> WEBSITE WEBHOOK
+// TELEGRAM WEBHOOK: TELEGRAM -> WEBSITE
 // =====================================
 app.post("/telegram/webhook", async (req, res) => {
   try {
+    // Verify Telegram webhook secret.
     if (
       !WEBHOOK_SECRET ||
-      req.headers["x-telegram-bot-api-secret-token"] !==
-        WEBHOOK_SECRET
+      req.headers["x-telegram-bot-api-secret-token"] !== WEBHOOK_SECRET
     ) {
+      console.log("Webhook rejected: invalid secret");
       return res.sendStatus(401);
     }
 
     const message =
-      req.body.message ||
-      req.body.edited_message;
+      req.body?.message ||
+      req.body?.edited_message;
 
     if (!message?.chat) {
       return res.sendStatus(200);
     }
 
-    if (
-      !["group", "supergroup"].includes(
-        message.chat.type
-      )
-    ) {
-      return res.sendStatus(200);
-    }
-
-    // Get and log Telegram group information.
     const chat = message.chat;
 
-    console.log(
-      "TELEGRAM_GROUP_ID:",
-      chat.id
-    );
+    // Show both IDs clearly in Render Logs.
+    console.log("========== TELEGRAM GROUP CHECK ==========");
+    console.log("INCOMING GROUP ID:", String(chat.id));
+    console.log("INCOMING GROUP NAME:", chat.title || "Unknown");
+    console.log("CONFIGURED GROUP ID:", TELEGRAM_GROUP_ID || "NOT SET");
+    console.log("INCOMING GROUP TYPE:", chat.type);
+    console.log("===========================================");
 
-    console.log(
-      "TELEGRAM_GROUP_NAME:",
-      chat.title
-    );
-
-    // If a fixed group ID is configured,
-    // accept messages from that group only.
-    if (
-      TELEGRAM_GROUP_ID &&
-      String(chat.id) !== String(TELEGRAM_GROUP_ID)
-    ) {
-      console.log("Ignored message from another group");
+    // Only groups and supergroups are accepted.
+    if (!["group", "supergroup"].includes(chat.type)) {
+      console.log("Ignored: not a group message");
       return res.sendStatus(200);
     }
 
+    // Compare the incoming group with the configured group.
+    if (
+      !TELEGRAM_GROUP_ID ||
+      String(chat.id).trim() !== TELEGRAM_GROUP_ID
+    ) {
+      console.log("GROUP ID MISMATCH - MESSAGE NOT SAVED");
+      return res.sendStatus(200);
+    }
+
+    // Ignore messages sent by bots.
     if (message.from?.is_bot) {
       return res.sendStatus(200);
     }
 
+    // Ignore bot commands.
     if (message.text?.startsWith("/")) {
       return res.sendStatus(200);
     }
 
     const media = getIncomingMedia(message);
-
-    const text =
-      message.text ||
-      message.caption ||
-      "";
+    const text = message.text || message.caption || "";
 
     if (!text && !media) {
       return res.sendStatus(200);
@@ -297,20 +288,18 @@ app.post("/telegram/webhook", async (req, res) => {
       }
     );
 
+    console.log("TELEGRAM MESSAGE SAVED SUCCESSFULLY");
+
     return res.sendStatus(200);
 
   } catch (error) {
-    console.error(
-      "Webhook error:",
-      error.message
-    );
-
+    console.error("Webhook error:", error.message);
     return res.sendStatus(500);
   }
 });
 
 // =====================================
-// WEBSITE -> READ CHAT MESSAGES
+// WEBSITE: READ GROUP MESSAGES
 // =====================================
 app.get("/api/chat/messages", async (req, res) => {
   try {
@@ -322,12 +311,7 @@ app.get("/api/chat/messages", async (req, res) => {
       });
     }
 
-    const chatId = await getGroupId();
-
-    if (!chatId) {
-      return res.json({ messages: [] });
-    }
-
+    const chatId = getGroupId();
     const id = encodeURIComponent(chatId);
 
     const messages = await dbRequest(
@@ -337,16 +321,16 @@ app.get("/api/chat/messages", async (req, res) => {
     return res.json({ messages });
 
   } catch (error) {
-    console.error("Read error:", error.message);
+    console.error("Read messages error:", error.message);
 
     return res.status(500).json({
-      error: "Could not load messages"
+      error: "Could not load chat messages"
     });
   }
 });
 
 // =====================================
-// WEBSITE -> TELEGRAM SEND MESSAGE
+// WEBSITE: SEND TEXT, PHOTO, VIDEO, VOICE
 // =====================================
 app.post("/api/chat/send", async (req, res) => {
   try {
@@ -358,13 +342,7 @@ app.post("/api/chat/send", async (req, res) => {
       });
     }
 
-    const chatId = await getGroupId();
-
-    if (!chatId) {
-      return res.status(400).json({
-        error: "Telegram Group ID is not configured yet."
-      });
-    }
+    const chatId = getGroupId();
 
     const name =
       user.user_metadata?.full_name ||
@@ -372,21 +350,18 @@ app.post("/api/chat/send", async (req, res) => {
       user.email ||
       "Website user";
 
-    const text = String(
-      req.body.text || ""
-    ).trim();
-
-    const type = req.body.type || "text";
-
+    const text = String(req.body?.text || "").trim();
+    const type = req.body?.type || "text";
     const caption = `🌐 ${name}`;
 
     let sent;
     let media = {};
 
+    // Send text message.
     if (type === "text") {
       if (!text || text.length > 4000) {
         return res.status(400).json({
-          error: "Invalid text"
+          error: "Message must contain 1 to 4000 characters"
         });
       }
 
@@ -396,6 +371,7 @@ app.post("/api/chat/send", async (req, res) => {
       });
 
     } else {
+      // Allowed media types.
       const allowed = {
         photo: [
           "image/jpeg",
@@ -421,27 +397,16 @@ app.post("/api/chat/send", async (req, res) => {
         });
       }
 
-      const mime = String(
-        req.body.mimeType || ""
-      );
+      const mime = String(req.body?.mimeType || "");
+      const base64 = String(req.body?.data || "");
 
-      const base64 = String(
-        req.body.data || ""
-      );
-
-      if (
-        !allowed[type].includes(mime) ||
-        !base64
-      ) {
+      if (!allowed[type].includes(mime) || !base64) {
         return res.status(400).json({
           error: "Invalid media file"
         });
       }
 
-      const buffer = Buffer.from(
-        base64,
-        "base64"
-      );
+      const buffer = Buffer.from(base64, "base64");
 
       if (
         !buffer.length ||
@@ -488,7 +453,7 @@ app.post("/api/chat/send", async (req, res) => {
 
       if (!result.ok) {
         throw new Error(
-          result.description || "Upload failed"
+          result.description || "Telegram upload failed"
         );
       }
 
@@ -508,6 +473,7 @@ app.post("/api/chat/send", async (req, res) => {
       };
     }
 
+    // Save sent message in Supabase.
     await saveMessage(
       chatId,
       sent.message_id,
@@ -519,7 +485,7 @@ app.post("/api/chat/send", async (req, res) => {
     return res.json({ success: true });
 
   } catch (error) {
-    console.error("Send error:", error.message);
+    console.error("Send message error:", error.message);
 
     return res.status(500).json({
       error: "መልዕክቱ አልተላከም።"
@@ -528,7 +494,7 @@ app.post("/api/chat/send", async (req, res) => {
 });
 
 // =====================================
-// SECURE TELEGRAM MEDIA
+// SECURE MEDIA DOWNLOAD
 // =====================================
 app.get("/api/chat/media/:id", async (req, res) => {
   try {
@@ -538,13 +504,16 @@ app.get("/api/chat/media/:id", async (req, res) => {
       return res.sendStatus(401);
     }
 
+    const chatId = getGroupId();
+
     const rows = await dbRequest(
-      `chat_messages?select=telegram_file_id,mime_type&id=eq.${encodeURIComponent(req.params.id)}&limit=1`
+      `chat_messages?select=telegram_file_id,mime_type,telegram_chat_id&id=eq.${encodeURIComponent(req.params.id)}&limit=1`
     );
 
     if (
       !rows.length ||
-      !rows[0].telegram_file_id
+      !rows[0].telegram_file_id ||
+      String(rows[0].telegram_chat_id) !== String(chatId)
     ) {
       return res.sendStatus(404);
     }
@@ -564,8 +533,7 @@ app.get("/api/chat/media/:id", async (req, res) => {
 
     res.setHeader(
       "Content-Type",
-      rows[0].mime_type ||
-        "application/octet-stream"
+      rows[0].mime_type || "application/octet-stream"
     );
 
     res.setHeader(
@@ -580,7 +548,7 @@ app.get("/api/chat/media/:id", async (req, res) => {
     return res.send(data);
 
   } catch (error) {
-    console.error("Media error:", error.message);
+    console.error("Media download error:", error.message);
     return res.sendStatus(500);
   }
 });
@@ -591,47 +559,38 @@ app.get("/api/chat/media/:id", async (req, res) => {
 app.use(express.static(__dirname));
 
 app.get("*", (req, res) => {
-  res.sendFile(
-    path.join(__dirname, "index.html")
-  );
+  res.sendFile(path.join(__dirname, "index.html"));
 });
 
 // =====================================
-// START SERVER + REGISTER WEBHOOK
+// START SERVER
 // =====================================
 app.listen(PORT, "0.0.0.0", async () => {
-  console.log(
-    "ETHIO JIHAD running on port " + PORT
-  );
+  console.log("====================================");
+  console.log("ETHIO JIHAD running on port", PORT);
+  console.log("CONFIGURED TELEGRAM GROUP ID:", TELEGRAM_GROUP_ID || "NOT SET");
+  console.log("====================================");
 
-  if (BOT_TOKEN && WEBHOOK_SECRET) {
-    try {
-      const result = await telegram(
-        "setWebhook",
-        {
-          url: `${APP_URL}/telegram/webhook`,
-          secret_token: WEBHOOK_SECRET,
-          allowed_updates: [
-            "message",
-            "edited_message"
-          ]
-        }
-      );
-
-      console.log(
-        "Telegram webhook registered:",
-        result
-      );
-
-    } catch (error) {
-      console.error(
-        "Webhook setup failed:",
-        error.message
-      );
-    }
-  } else {
-    console.log(
-      "Telegram webhook not registered: missing environment variables"
+  if (!BOT_TOKEN || !WEBHOOK_SECRET || !TELEGRAM_GROUP_ID) {
+    console.error(
+      "Telegram webhook not registered: check BOT_TOKEN, WEBHOOK_SECRET and TELEGRAM_GROUP_ID"
     );
+    return;
+  }
+
+  try {
+    const result = await telegram("setWebhook", {
+      url: `${APP_URL}/telegram/webhook`,
+      secret_token: WEBHOOK_SECRET,
+      allowed_updates: [
+        "message",
+        "edited_message"
+      ]
+    });
+
+    console.log("Telegram webhook registered:", result);
+
+  } catch (error) {
+    console.error("Webhook setup failed:", error.message);
   }
 });
