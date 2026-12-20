@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -6,48 +7,36 @@
 <meta name="theme-color" content="#063d2c">
 <title>ETHIO JIHAD</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f7f3;color:#173d2e}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-
-.hero{
- min-height:100vh;
- background:linear-gradient(#071b16a8,#031e19c9),url("history-bg.jpg") center/cover fixed;
- color:white;display:flex;flex-direction:column;
- justify-content:center;align-items:center;text-align:center;padding:25px
-}
+.hero{min-height:100vh;background:linear-gradient(#071b16a8,#031e19c9),url("history-bg.jpg") center/cover fixed;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
 .logo{font-size:clamp(29px,7vw,45px);font-weight:900;color:#f3d17b;letter-spacing:2px;text-shadow:0 3px 15px #000}
 .hero p{margin:13px 0;line-height:1.8;text-shadow:0 2px 8px #000}
 .btn{padding:14px;border:0;border-radius:9px;font-weight:bold;width:100%;margin:6px 0}
 .gold{background:#e8c66d;color:#073d2c}
 .outline{background:#071b1680;border:2px solid #e8c66d;color:white}
-
 .dialog{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
 .dialog-box{background:#fffffff2;padding:23px;border-radius:14px;width:100%;max-width:390px;color:#173d2e;backdrop-filter:blur(12px)}
 .dialog-box input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
 .dialog-box button{padding:13px;width:100%;margin-top:8px;border:0;border-radius:8px}
 #message{font-size:13px;margin:10px 0;color:#b00020}
-
 #app{display:none;min-height:100vh}
 header{background:#063d2c;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;z-index:4}
 header strong{color:#f3d17b;font-size:19px}
 header button{background:#e8c66d;color:#063d2c;border:0;padding:9px;border-radius:7px}
-
 .layout{display:flex;min-height:calc(100vh - 60px)}
 nav{width:220px;background:#0a5139;color:white;padding:12px;flex-shrink:0}
 nav button{display:block;width:100%;padding:13px;text-align:left;border:0;border-radius:7px;background:transparent;color:white;margin:3px 0}
 nav button:hover,nav button.active{background:#167c55}
-
 main{padding:20px;width:100%;max-width:1100px;margin:auto}
 .page{display:none}
 .page.active{display:block}
 h2{color:#07543a;margin-bottom:15px}
 h3{margin-bottom:9px;color:#07543a}
 p{line-height:1.8}
-
 .card{background:white;border:1px solid #dce9df;border-radius:12px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #0033220a}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
 .tile{background:white;border:1px solid #dce9df;border-radius:12px;padding:19px;text-align:center;cursor:pointer}
@@ -60,152 +49,29 @@ input,select{padding:12px;border:1px solid #cbd9ce;border-radius:8px;width:100%;
 .quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:7px 0;background:#eef5ef;border:1px solid #cbd9ce;border-radius:8px}
 .arabic{font-size:25px;line-height:2.2;text-align:right;direction:rtl;margin:15px 0}
 footer{text-align:center;padding:20px;color:#718277;font-size:12px}
-
-/* Featured ETHIO JIHAD HOME CHAT */
-.home-chat{
- background:linear-gradient(145deg,#032d20,#07543a,#087b55);
- color:white;
- border:2px solid #e8c66d;
- border-radius:18px;
- padding:18px;
- margin:22px 0;
- box-shadow:0 8px 25px #063d2c25;
-}
-
+.home-chat{background:linear-gradient(145deg,#032d20,#07543a,#087b55);color:white;border:2px solid #e8c66d;border-radius:18px;padding:18px;margin:22px 0;box-shadow:0 8px 25px #063d2c25}
 .home-chat h3{color:#f3d17b;font-size:21px}
-
-.home-chat-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
-}
-
-.home-chat-head button{
- background:#e8c66d;
- color:#063d2c;
- border:0;
- border-radius:9px;
- padding:11px 15px;
- font-weight:bold;
-}
-
-.home-chat-label{
- display:inline-block;
- background:#e8c66d;
- color:#063d2c;
- padding:5px 10px;
- border-radius:20px;
- font-size:11px;
- font-weight:bold;
- margin-bottom:10px;
-}
-
-#homeChatPreview{
- background:#ffffff12;
- border:1px solid #ffffff30;
- border-radius:12px;
- padding:12px;
- margin-top:14px;
- max-height:300px;
- overflow-y:auto;
-}
-
-.preview-msg{
- padding:10px 4px;
- border-bottom:1px solid #ffffff25;
- overflow-wrap:anywhere;
-}
-
+.home-chat-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.home-chat-head button{background:#e8c66d;color:#063d2c;border:0;border-radius:9px;padding:11px 15px;font-weight:bold}
+.home-chat-label{display:inline-block;background:#e8c66d;color:#063d2c;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:10px}
+#homeChatPreview{background:#ffffff12;border:1px solid #ffffff30;border-radius:12px;padding:12px;margin-top:14px;max-height:300px;overflow-y:auto}
+.preview-msg{padding:10px 4px;border-bottom:1px solid #ffffff25;overflow-wrap:anywhere}
 .preview-msg:last-child{border:0}
 .preview-msg b{color:#f3d17b;font-size:13px}
-.preview-msg small{
- display:block;
- color:#d9eee2;
- font-size:11px;
- margin-top:5px;
-}
-
-.home-chat-compose{
- margin-top:12px;
- padding:10px;
- background:#ffffff12;
- border:1px solid #ffffff30;
- border-radius:12px;
-}
-
-.home-chat-compose textarea{
- width:100%;
- min-height:65px;
- resize:vertical;
- border:1px solid #ffffff50;
- border-radius:9px;
- padding:12px;
- background:#ffffff;
- color:#173d2e;
-}
-
-.home-chat-send{
- width:100%;
- background:#e8c66d;
- color:#063d2c;
- border:0;
- border-radius:9px;
- padding:12px;
- margin-top:8px;
- font-weight:bold;
-}
-
+.preview-msg small{display:block;color:#d9eee2;font-size:11px;margin-top:5px}
+.home-chat-compose{margin-top:12px;padding:10px;background:#ffffff12;border:1px solid #ffffff30;border-radius:12px}
+.home-chat-compose textarea{width:100%;min-height:65px;resize:vertical;border:1px solid #ffffff50;border-radius:9px;padding:12px;background:#ffffff;color:#173d2e}
+.home-chat-send{width:100%;background:#e8c66d;color:#063d2c;border:0;border-radius:9px;padding:12px;margin-top:8px;font-weight:bold}
 .home-chat-send:disabled{opacity:.5}
-
-.notify-row{
- display:flex;
- gap:8px;
- align-items:center;
- flex-wrap:wrap;
- margin-top:12px;
-}
-
-.notify-row button{
- border:1px solid #b8d1be;
- border-radius:8px;
- padding:9px;
- background:#e8f1e9;
- color:#07543a;
-}
-
-/* FULL CHAT PAGE */
+.notify-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.notify-row button{border:1px solid #b8d1be;border-radius:8px;padding:9px;background:#e8f1e9;color:#07543a}
 .chat-shell{background:#eaf2ec;border:1px solid #d4e4d8;border-radius:12px;overflow:hidden}
 .chat-top{background:#07543a;color:white;padding:13px}
 .chat-top h3{color:#f3d17b;margin:0 0 4px}
 .chat-status{font-size:12px;color:#e2f2e7}
-
-#chatMessages{
- height:55vh;
- min-height:300px;
- max-height:650px;
- overflow-y:auto;
- padding:12px;
- background:#edf4ee;
-}
-
-.chat-message{
- background:white;
- border:1px solid #dce9df;
- border-radius:10px;
- padding:10px 12px;
- margin:9px 0;
- max-width:90%;
- overflow-wrap:anywhere;
-}
-
-.chat-message.mine{
- margin-left:auto;
- background:#e0f2e4;
- border-color:#b9d9c1;
-}
-
+#chatMessages{height:55vh;min-height:300px;max-height:650px;overflow-y:auto;padding:12px;background:#edf4ee}
+.chat-message{background:white;border:1px solid #dce9df;border-radius:10px;padding:10px 12px;margin:9px 0;max-width:90%;overflow-wrap:anywhere}
+.chat-message.mine{margin-left:auto;background:#e0f2e4;border-color:#b9d9c1}
 .chat-sender{font-weight:bold;color:#07543a;font-size:13px;margin-bottom:4px}
 .chat-time{font-size:11px;color:#78877d;margin-top:7px}
 .chat-body{white-space:pre-wrap;line-height:1.55}
@@ -217,284 +83,217 @@ footer{text-align:center;padding:20px;color:#718277;font-size:12px}
 .chat-tools .file-button{background:#e8f1e9;color:#07543a;border:1px solid #b8d1be}
 #chatFile{display:none}
 #chatNotice{font-size:13px;margin:8px 0;color:#07543a}
-
 @media(max-width:650px){
- .layout{display:block}
- nav{width:100%;display:flex;overflow-x:auto;gap:5px}
- nav button{white-space:nowrap;width:auto;min-width:max-content}
- main{padding:13px}
- header{padding:13px}
- .chat-message{max-width:96%}
- .hero{background-attachment:scroll}
+.layout{display:block}
+nav{width:100%;display:flex;overflow-x:auto;gap:5px}
+nav button{white-space:nowrap;width:auto;min-width:max-content}
+main{padding:13px}
+header{padding:13px}
+.chat-message{max-width:96%}
+.hero{background-attachment:scroll}
 }
 </style>
 </head>
-
 <body>
-
 <section class="hero" id="welcomePage">
- <div class="logo">ETHIO JIHAD</div>
- <p>የእስላሞች ማህበር</p>
- <div style="width:100%;max-width:350px">
-  <button class="btn gold" onclick="openForm('login')">LOGIN</button>
-  <button class="btn outline" onclick="openForm('signup')">SIGN UP</button>
-  <button class="btn" style="background:white;color:#173d2e" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
- </div>
-</section>
-
-<div class="dialog" id="dialog">
- <div class="dialog-box">
-  <h2 id="formTitle">LOGIN</h2>
-  <form id="authForm">
-   <input id="name" placeholder="ሙሉ ስም" style="display:none">
-   <input id="email" type="email" placeholder="Email" required>
-   <input id="password" type="password" placeholder="Password (6+)" minlength="6" required>
-   <button class="gold" id="submitBtn">LOGIN</button>
-  </form>
-  <button class="secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
-  <p id="message"></p>
-  <button class="secondary" onclick="closeForm()">CLOSE</button>
- </div>
+<div class="logo">ETHIO JIHAD</div>
+<p>የእስላሞች ማህበር</p>
+<div style="width:100%;max-width:350px">
+<button class="btn gold" onclick="openForm('login')">LOGIN</button>
+<button class="btn outline" onclick="openForm('signup')">SIGN UP</button>
+<button class="btn" style="background:white;color:#173d2e" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
 </div>
-
+</section>
+<div class="dialog" id="dialog">
+<div class="dialog-box">
+<h2 id="formTitle">LOGIN</h2>
+<form id="authForm">
+<input id="name" placeholder="ሙሉ ስም" style="display:none">
+<input id="email" type="email" placeholder="Email" required>
+<input id="password" type="password" placeholder="Password (6+)" minlength="6" required>
+<button class="gold" id="submitBtn">LOGIN</button>
+</form>
+<button class="secondary" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
+<p id="message"></p>
+<button class="secondary" onclick="closeForm()">CLOSE</button>
+</div>
+</div>
 <section id="app">
-<header>
- <strong>ETHIO JIHAD</strong>
- <button onclick="logout()">LOG OUT</button>
-</header>
-
+<header><strong>ETHIO JIHAD</strong><button onclick="logout()">LOG OUT</button></header>
 <div class="layout">
 <nav>
- <button class="active" onclick="showPage('home',this)">🏠 መነሻ</button>
- <button onclick="showPage('quran',this)">📖 ቁርአን</button>
- <button onclick="showPage('hadith',this)">📚 ሐዲስ</button>
- <button onclick="showPage('aqida',this)">☪ አቂዳ</button>
- <button onclick="showPage('fiqh',this)">🕌 ፊቅህ</button>
- <button onclick="showPage('sira',this)">📜 ሲራ</button>
- <button onclick="showPage('akhlaq',this)">💚 አኽላቅ</button>
- <button onclick="showPage('history',this)">🏛️ ታሪክ</button>
- <button onclick="showPage('quiz',this)">📝 ፈተና</button>
- <button onclick="showPage('groups',this)">👥 Groups</button>
- <button onclick="showPage('chat',this)">💬 Chat</button>
- <button onclick="showPage('profile',this)">👤 Profile</button>
- <button onclick="showPage('admin',this)">🛡️ Admin</button>
+<button class="active" onclick="showPage('home',this)">🏠 መነሻ</button>
+<button onclick="showPage('quran',this)">📖 ቁርአን</button>
+<button onclick="showPage('hadith',this)">📚 ሐዲስ</button>
+<button onclick="showPage('aqida',this)">☪ አቂዳ</button>
+<button onclick="showPage('fiqh',this)">🕌 ፊቅህ</button>
+<button onclick="showPage('sira',this)">📜 ሲራ</button>
+<button onclick="showPage('akhlaq',this)">💚 አኽላቅ</button>
+<button onclick="showPage('history',this)">🏛️ ታሪክ</button>
+<button onclick="showPage('quiz',this)">📝 ፈተና</button>
+<button onclick="showPage('groups',this)">👥 Groups</button>
+<button onclick="showPage('chat',this)">💬 Chat</button>
+<button onclick="showPage('profile',this)">👤 Profile</button>
+<button onclick="showPage('admin',this)">🛡️ Admin</button>
 </nav>
-
 <main>
-
 <section class="page active" id="home">
- <h2>እንኳን ደህና መጡ!</h2>
-
- <div class="card">
-  <h3 id="welcomeName">ETHIO JIHAD</h3>
-  <p id="welcomeEmail"></p>
-  <p>የእስልምና እውቀትን በሰላም፣ በምርምርና በታማኝ ምንጮች ይማሩ።</p>
- </div>
-
- <!-- PROMINENT CHAT SECTION -->
- <div class="card home-chat">
-
-  <div class="home-chat-label">LIVE COMMUNITY CHAT</div>
-
-  <div class="home-chat-head">
-   <div>
-    <h3>💬 ETHIO JIHAD CHAT</h3>
-    <p class="small" style="color:#e2f2e7">
-     ከሌሎች አባላት ጋር በሰላም ይገናኙ፣ ይወያዩ።
-    </p>
-   </div>
-   <button onclick="openChatFromHome()">FULL CHAT ↗</button>
-  </div>
-
-  <div id="homeChatPreview">
-   መልዕክቶች በመጫን ላይ...
-  </div>
-
-  <div class="home-chat-compose">
-   <textarea id="homeChatInput" maxlength="4000" placeholder="እዚህ መልዕክትዎን ይጻፉ..."></textarea>
-   <button class="home-chat-send" id="homeSendChatBtn" onclick="sendHomeChatMessage()">
-    ➤ SEND MESSAGE
-   </button>
-  </div>
-
-  <div class="notify-row">
-   <button onclick="enableNotifications()">🔔 ማሳወቂያ አብራ</button>
-   <span id="notifyStatus" class="small" style="color:#e2f2e7">
-    ማሳወቂያ ገና አልበራም
-   </span>
-  </div>
-
- </div>
-
- <h2>የትምህርት ክፍሎች</h2>
-
- <div class="grid">
-  <div class="tile" onclick="showPage('quran')"><span>📖</span><b>ቁርአን</b><small>Quran Center</small></div>
-  <div class="tile" onclick="showPage('hadith')"><span>📚</span><b>ሐዲስ</b><small>Hadith</small></div>
-  <div class="tile" onclick="showPage('aqida')"><span>☪</span><b>አቂዳ</b><small>Belief</small></div>
-  <div class="tile" onclick="showPage('fiqh')"><span>🕌</span><b>ፊቅህ</b><small>Islamic Law</small></div>
-  <div class="tile" onclick="showPage('sira')"><span>📜</span><b>ሲራ</b><small>Prophetic Biography</small></div>
-  <div class="tile" onclick="showPage('akhlaq')"><span>💚</span><b>አኽላቅ</b><small>Good Character</small></div>
-  <div class="tile" onclick="showPage('history')"><span>🏛️</span><b>ታሪክ</b><small>History</small></div>
-  <div class="tile" onclick="showPage('quiz')"><span>📝</span><b>ፈተና</b><small>Quiz</small></div>
- </div>
+<h2>እንኳን ደህና መጡ!</h2>
+<div class="card">
+<h3 id="welcomeName">ETHIO JIHAD</h3>
+<p id="welcomeEmail"></p>
+<p>የእስልምና እውቀትን በሰላም፣ በምርምርና በታማኝ ምንጮች ይማሩ።</p>
+</div>
+<div class="card home-chat">
+<div class="home-chat-label">LIVE COMMUNITY CHAT</div>
+<div class="home-chat-head">
+<div><h3>💬 ETHIO JIHAD CHAT</h3><p class="small" style="color:#e2f2e7">ከሌሎች አባላት ጋር በሰላም ይገናኙ፣ ይወያዩ።</p></div>
+<button onclick="openChatFromHome()">FULL CHAT ↗</button>
+</div>
+<div id="homeChatPreview">መልዕክቶች በመጫን ላይ...</div>
+<div class="home-chat-compose">
+<textarea id="homeChatInput" maxlength="4000" placeholder="እዚህ መልዕክትዎን ይጻፉ..."></textarea>
+<button class="home-chat-send" id="homeSendChatBtn" onclick="sendHomeChatMessage()">➤ SEND MESSAGE</button>
+</div>
+<div class="notify-row">
+<button onclick="enableNotifications()">🔔 ማሳወቂያ አብራ</button>
+<span id="notifyStatus" class="small" style="color:#e2f2e7">ማሳወቂያ ገና አልበራም</span>
+</div>
+</div>
+<h2>የትምህርት ክፍሎች</h2>
+<div class="grid">
+<div class="tile" onclick="showPage('quran')"><span>📖</span><b>ቁርአን</b><small>Quran Center</small></div>
+<div class="tile" onclick="showPage('hadith')"><span>📚</span><b>ሐዲስ</b><small>Hadith</small></div>
+<div class="tile" onclick="showPage('aqida')"><span>☪</span><b>አቂዳ</b><small>Belief</small></div>
+<div class="tile" onclick="showPage('fiqh')"><span>🕌</span><b>ፊቅህ</b><small>Islamic Law</small></div>
+<div class="tile" onclick="showPage('sira')"><span>📜</span><b>ሲራ</b><small>Prophetic Biography</small></div>
+<div class="tile" onclick="showPage('akhlaq')"><span>💚</span><b>አኽላቅ</b><small>Good Character</small></div>
+<div class="tile" onclick="showPage('history')"><span>🏛️</span><b>ታሪክ</b><small>History</small></div>
+<div class="tile" onclick="showPage('quiz')"><span>📝</span><b>ፈተና</b><small>Quiz</small></div>
+</div>
 </section>
 <section class="page" id="quran">
- <h2>📖 ቁርአን ማዕከል</h2>
- <div class="card">
-  <p>የቁርአን 114 ሱራዎችን በአረብኛ ከዲጂታል ምንጭ ለማንበብ ይምረጡ።</p>
-  <select id="surahSelect"><option value="">ሱራ ይምረጡ</option></select>
-  <button class="action" onclick="loadSurah()">ሱራውን ክፈት</button>
- </div>
- <div class="card" id="surahText">ሱራ ለማንበብ ከላይ ይምረጡ።</div>
+<h2>📖 ቁርአን ማዕከል</h2>
+<div class="card">
+<p>የቁርአን 114 ሱራዎችን በአረብኛ ከዲጂታል ምንጭ ለማንበብ ይምረጡ።</p>
+<select id="surahSelect"><option value="">ሱራ ይምረጡ</option></select>
+<button class="action" onclick="loadSurah()">ሱራውን ክፈት</button>
+</div>
+<div class="card" id="surahText">ሱራ ለማንበብ ከላይ ይምረጡ።</div>
 </section>
-
 <section class="page" id="hadith">
- <h2>📚 የሐዲስ ማዕከል</h2>
- <div class="card">
-  <h3>ሐዲስ ምንድን ነው?</h3>
-  <p>ሐዲስ የነቢዩ ሙሐመድ ﷺ ንግግር፣ ተግባርና ማጽደቅ የሚያስተላልፍ የእስልምና ምንጭ ነው።</p>
- </div>
- <div class="card">
-  <h3>የሐዲስ ምድቦች</h3>
-  <p>ሰሂህ — ትክክለኛ</p>
-  <p>ሐሰን — ጥሩ</p>
-  <p>ደዒፍ — ደካማ</p>
-  <p>የሐዲስ ደረጃ በታማኝ ምንጭ መረጋገጥ አለበት።</p>
- </div>
- <div class="card">
-  <h3>የትምህርት ርዕሶች</h3>
-  <p>እውነተኝነት፣ ርህራሄ፣ ጎረቤትንና ወላጆችን ማክበር፣ እውቀትን መፈለግ።</p>
- </div>
+<h2>📚 የሐዲስ ማዕከል</h2>
+<div class="card"><h3>ሐዲስ ምንድን ነው?</h3><p>ሐዲስ የነቢዩ ሙሐመድ ﷺ ንግግር፣ ተግባርና ማጽደቅ የሚያስተላልፍ የእስልምና ምንጭ ነው።</p></div>
+<div class="card">
+<h3>የሐዲስ ምድቦች</h3>
+<p>ሰሂህ — ትክክለኛ</p><p>ሐሰን — ጥሩ</p><p>ደዒፍ — ደካማ</p>
+<p>የሐዲስ ደረጃ በታማኝ ምንጭ መረጋገጥ አለበት።</p>
+</div>
+<div class="card"><h3>የትምህርት ርዕሶች</h3><p>እውነተኝነት፣ ርህራሄ፣ ጎረቤትንና ወላጆችን ማክበር፣ እውቀትን መፈለግ።</p></div>
 </section>
-
 <section class="page" id="aqida">
- <h2>☪ አቂዳ — የእምነት መሠረቶች</h2>
- <div class="card">
-  <h3>የእምነት ስድስቱ መሠረቶች</h3>
-  <p>1. በአላህ ማመን</p>
-  <p>2. በመላእክት ማመን</p>
-  <p>3. በመጻሕፍት ማመን</p>
-  <p>4. በመልእክተኞች ማመን</p>
-  <p>5. በመጨረሻው ቀን ማመን</p>
-  <p>6. በቀደር ማመን</p>
- </div>
+<h2>☪ አቂዳ — የእምነት መሠረቶች</h2>
+<div class="card">
+<h3>የእምነት ስድስቱ መሠረቶች</h3>
+<p>1. በአላህ ማመን</p><p>2. በመላእክት ማመን</p><p>3. በመጻሕፍት ማመን</p><p>4. በመልእክተኞች ማመን</p><p>5. በመጨረሻው ቀን ማመን</p><p>6. በቀደር ማመን</p>
+</div>
 </section>
-
 <section class="page" id="fiqh">
- <h2>🕌 ፊቅህ — የእስልምና ሕግጋት</h2>
- <div class="card"><h3>የንጽህና ትምህርት</h3><p>ወዱእ፣ ጉስል፣ ንጽህና እና የጸሎት ዝግጅት።</p></div>
- <div class="card"><h3>የሶላት ትምህርት</h3><p>የአምስቱ የዕለት ጸሎቶች ጊዜና መሠረታዊ ሥርዓት።</p></div>
- <div class="card"><h3>የጾም ትምህርት</h3><p>የረመዳን ጾም፣ ዓላማና መሠረታዊ ደንቦች።</p></div>
- <div class="card"><h3>ዘካትና ሐጅ</h3><p>የዘካት ግዴታ፣ የሐጅ ትርጉምና ሥርዓቶች።</p></div>
+<h2>🕌 ፊቅህ — የእስልምና ሕግጋት</h2>
+<div class="card"><h3>የንጽህና ትምህርት</h3><p>ወዱእ፣ ጉስል፣ ንጽህና እና የጸሎት ዝግጅት።</p></div>
+<div class="card"><h3>የሶላት ትምህርት</h3><p>የአምስቱ የዕለት ጸሎቶች ጊዜና መሠረታዊ ሥርዓት።</p></div>
+<div class="card"><h3>የጾም ትምህርት</h3><p>የረመዳን ጾም፣ ዓላማና መሠረታዊ ደንቦች።</p></div>
+<div class="card"><h3>ዘካትና ሐጅ</h3><p>የዘካት ግዴታ፣ የሐጅ ትርጉምና ሥርዓቶች።</p></div>
 </section>
-
 <section class="page" id="sira">
- <h2>📜 ሲራ — የነቢዩ ﷺ ታሪክ</h2>
- <div class="card"><h3>የመካ ዘመን</h3><p>የነቢዩ ልደት፣ የመጀመሪያው ወህይና የዳዕዋ ታሪክ።</p></div>
- <div class="card"><h3>ሂጅራ</h3><p>ከመካ ወደ መዲና የተደረገው ፍልሰትና የማህበረሰብ መመስረት።</p></div>
- <div class="card"><h3>የመዲና ዘመን</h3><p>የማህበረሰብ ግንባታ፣ የሰላም ስምምነቶችና ታሪካዊ ክስተቶች።</p></div>
+<h2>📜 ሲራ — የነቢዩ ﷺ ታሪክ</h2>
+<div class="card"><h3>የመካ ዘመን</h3><p>የነቢዩ ልደት፣ የመጀመሪያው ወህይና የዳዕዋ ታሪክ።</p></div>
+<div class="card"><h3>ሂጅራ</h3><p>ከመካ ወደ መዲና የተደረገው ፍልሰትና የማህበረሰብ መመስረት።</p></div>
+<div class="card"><h3>የመዲና ዘመን</h3><p>የማህበረሰብ ግንባታ፣ የሰላም ስምምነቶችና ታሪካዊ ክስተቶች።</p></div>
 </section>
-
 <section class="page" id="akhlaq">
- <h2>💚 አኽላቅ — መልካም ሥነ-ምግባር</h2>
- <div class="card"><h3>መልካም ባህሪያት</h3><p>እውነተኝነት፣ ትዕግሥት፣ ርህራሄ፣ ፍትሕ፣ ቃልን መጠበቅና ሌሎችን ማክበር።</p></div>
- <div class="card"><h3>ሰላማዊ አብሮነት</h3><p>ሰዎችን በእምነታቸው ወይም በማንነታቸው ሳይለዩ በፍትሕ፣ በክብርና በርህራሄ መያዝ።</p></div>
+<h2>💚 አኽላቅ — መልካም ሥነ-ምግባር</h2>
+<div class="card"><h3>መልካም ባህሪያት</h3><p>እውነተኝነት፣ ትዕግሥት፣ ርህራሄ፣ ፍትሕ፣ ቃልን መጠበቅና ሌሎችን ማክበር።</p></div>
+<div class="card"><h3>ሰላማዊ አብሮነት</h3><p>ሰዎችን በእምነታቸው ወይም በማንነታቸው ሳይለዩ በፍትሕ፣ በክብርና በርህራሄ መያዝ።</p></div>
 </section>
-
 <section class="page" id="history">
- <h2>🏛️ የእስልምና ታሪክ</h2>
- <div class="card"><h3>የራሺዱን ከሊፋዎች ዘመን</h3><p>የአቡ በክር፣ ዑመር፣ ዑስማንና ዓሊ አስተዳደር፤ የመጀመሪያዎቹ የእስልምና ታሪካዊ ለውጦች።</p></div>
- <div class="card"><h3>የኡመያድ ከሊፋነት</h3><p>የኡመያድ መንግሥት መመስረትና የአስተዳደር ታሪክ።</p></div>
- <div class="card"><h3>የአባሲድ ዘመን</h3><p>የባግዳድ እድገት፣ የሳይንስ፣ የሕክምናና የትርጉም ሥራዎች።</p></div>
- <div class="card"><h3>የኦቶማን መንግሥት</h3><p>የመንግሥቱ መመስረት፣ የቁስጥንጥንያ ታሪክና የባህል እድገት።</p></div>
- <div class="card"><h3>የአዳል ሱልጣኔትና የኢትዮጵያ ታሪክ</h3><p>የአዳል ሱልጣኔት፣ የ16ኛው ክፍለ ዘመን ግጭቶችና የዘመኑ ታሪካዊ ምንጮች።</p></div>
- <div class="card"><h3>የታሪክ ጥናት መርህ</h3><p>ታሪካዊ ክስተቶች በምንጮችና በአውዳቸው ይመረመራሉ። የሃይማኖት ልዩነት ሰዎችን ለመጉዳት ፈቃድ አይሰጥም።</p></div>
+<h2>🏛️ የእስልምና ታሪክ</h2>
+<div class="card"><h3>የራሺዱን ከሊፋዎች ዘመን</h3><p>የአቡ በክር፣ ዑመር፣ ዑስማንና ዓሊ አስተዳደር፤ የመጀመሪያዎቹ የእስልምና ታሪካዊ ለውጦች።</p></div>
+<div class="card"><h3>የኡመያድ ከሊፋነት</h3><p>የኡመያድ መንግሥት መመስረትና የአስተዳደር ታሪክ።</p></div>
+<div class="card"><h3>የአባሲድ ዘመን</h3><p>የባግዳድ እድገት፣ የሳይንስ፣ የሕክምናና የትርጉም ሥራዎች።</p></div>
+<div class="card"><h3>የኦቶማን መንግሥት</h3><p>የመንግሥቱ መመስረት፣ የቁስጥንጥንያ ታሪክና የባህል እድገት።</p></div>
+<div class="card"><h3>የአዳል ሱልጣኔትና የኢትዮጵያ ታሪክ</h3><p>የአዳል ሱልጣኔት፣ የ16ኛው ክፍለ ዘመን ግጭቶችና የዘመኑ ታሪካዊ ምንጮች።</p></div>
+<div class="card"><h3>የታሪክ ጥናት መርህ</h3><p>ታሪካዊ ክስተቶች በምንጮችና በአውዳቸው ይመረመራሉ። የሃይማኖት ልዩነት ሰዎችን ለመጉዳት ፈቃድ አይሰጥም።</p></div>
 </section>
-
 <section class="page" id="quiz">
- <h2>📝 የእውቀት ፈተና</h2>
- <div class="card">
-  <p id="question">የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?</p>
-  <button class="quiz-option" onclick="answer(3)">3</button>
-  <button class="quiz-option" onclick="answer(5)">5</button>
-  <button class="quiz-option" onclick="answer(7)">7</button>
-  <p id="quizResult"></p>
-  <button class="action" onclick="nextQuestion()">ቀጣይ ጥያቄ</button>
- </div>
+<h2>📝 የእውቀት ፈተና</h2>
+<div class="card">
+<p id="question">የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?</p>
+<button class="quiz-option" onclick="answer(3)">3</button>
+<button class="quiz-option" onclick="answer(5)">5</button>
+<button class="quiz-option" onclick="answer(7)">7</button>
+<p id="quizResult"></p>
+<button class="action" onclick="nextQuestion()">ቀጣይ ጥያቄ</button>
+</div>
 </section>
-
 <section class="page" id="groups">
- <h2>👥 የትምህርት ቡድኖች</h2>
- <div class="card"><h3>Quran Learning Group</h3><p>የቁርአን ንባብና ትምህርት ውይይት።</p></div>
- <div class="card"><h3>Islamic History Group</h3><p>የታሪክ ጥናትና የምንጮች ውይይት።</p></div>
- <div class="card"><h3>Beginner Learning Group</h3><p>ለጀማሪዎች መሠረታዊ ትምህርቶች።</p></div>
+<h2>👥 የትምህርት ቡድኖች</h2>
+<div class="card"><h3>Quran Learning Group</h3><p>የቁርአን ንባብና ትምህርት ውይይት።</p></div>
+<div class="card"><h3>Islamic History Group</h3><p>የታሪክ ጥናትና የምንጮች ውይይት።</p></div>
+<div class="card"><h3>Beginner Learning Group</h3><p>ለጀማሪዎች መሠረታዊ ትምህርቶች።</p></div>
 </section>
-
 <section class="page" id="chat">
- <h2>💬 ETHIO JIHAD Group Chat</h2>
- <div class="chat-shell">
-  <div class="chat-top">
-   <h3>ETHIO JIHAD OFFICIAL GROUP</h3>
-   <div class="chat-status" id="chatStatus">ቻቱን በማገናኘት ላይ...</div>
-  </div>
-
-  <div id="chatMessages" aria-live="polite">
-   <p class="small">መልዕክቶች በመጫን ላይ...</p>
-  </div>
-
-  <div class="chat-compose">
-   <textarea id="chatInput" maxlength="4000" placeholder="መልዕክት ይጻፉ..."></textarea>
-   <input id="chatFile" type="file" accept="image/*,video/*,audio/*">
-   <div id="chatPreview" class="small"></div>
-
-   <div class="chat-tools">
-    <button class="file-button" type="button" onclick="document.getElementById('chatFile').click()">📎 Photo / Video / Audio</button>
-    <button type="button" id="sendChatBtn" onclick="sendChatMessage()">SEND</button>
-    <button class="file-button" type="button" id="recordBtn" onclick="toggleVoiceRecording()">🎙️ Record Voice</button>
-    <button class="file-button" type="button" onclick="loadChatMessages()">↻ Refresh</button>
-   </div>
-
-   <p id="chatNotice" role="status">መልዕክቶች ከTelegram ግሩፕ ጋር ይጋራሉ።</p>
-   <p class="small">ፋይሎች ከ15MB በታች ይሁኑ። የሰላማዊ ውይይት ደንቦችን ይከተሉ።</p>
-  </div>
- </div>
+<h2>💬 ETHIO JIHAD Group Chat</h2>
+<div class="chat-shell">
+<div class="chat-top"><h3>ETHIO JIHAD OFFICIAL GROUP</h3><div class="chat-status" id="chatStatus">ቻቱን በማገናኘት ላይ...</div></div>
+<div id="chatMessages" aria-live="polite"><p class="small">መልዕክቶች በመጫን ላይ...</p></div>
+<div class="chat-compose">
+<textarea id="chatInput" maxlength="4000" placeholder="መልዕክት ይጻፉ..."></textarea>
+<input id="chatFile" type="file" accept="image/*,video/*,audio/*">
+<div id="chatPreview" class="small"></div>
+<div class="chat-tools">
+<button class="file-button" type="button" onclick="document.getElementById('chatFile').click()">📎 Photo / Video / Audio</button>
+<button type="button" id="sendChatBtn" onclick="sendChatMessage()">SEND</button>
+<button class="file-button" type="button" id="recordBtn" onclick="toggleVoiceRecording()">🎙️ Record Voice</button>
+<button class="file-button" type="button" onclick="loadChatMessages()">↻ Refresh</button>
+</div>
+<p id="chatNotice" role="status">መልዕክቶች ከTelegram ግሩፕ ጋር ይጋራሉ።</p>
+<p class="small">ፋይሎች ከ15MB በታች ይሁኑ። የሰላማዊ ውይይት ደንቦችን ይከተሉ።</p>
+</div>
+</div>
 </section>
-
 <section class="page" id="profile">
- <h2>👤 Profile</h2>
- <div class="card">
-  <h3 id="profileName">ተጠቃሚ</h3>
-  <p id="profileEmail"></p>
-  <p>ETHIO JIHAD ተማሪ መለያ</p>
-  <button class="action" onclick="logout()">LOG OUT</button>
- </div>
+<h2>👤 Profile</h2>
+<div class="card">
+<h3 id="profileName">ተጠቃሚ</h3><p id="profileEmail"></p>
+<p>ETHIO JIHAD ተማሪ መለያ</p>
+<button class="action" onclick="logout()">LOG OUT</button>
+</div>
 </section>
-
 <section class="page" id="admin">
- <h2>🛡️ Admin Dashboard</h2>
- <div class="card" id="adminLoginCard">
-  <h3>የአስተዳዳሪ መግቢያ</h3><p class="small">የአስተዳዳሪ ኮድዎን ያስገቡ።</p>
-  <input id="adminCodeInput" type="password" autocomplete="current-password" placeholder="Admin code">
-  <button class="action" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="adminLoginMessage" class="small" role="status"></p>
- </div>
- <div id="adminPanel" style="display:none">
-  <div class="card"><h3>የአስተዳዳሪ መቆጣጠሪያ</h3>
-   <button class="secondary" onclick="adminLogout()">LOG OUT ADMIN</button>
-   <button class="action" onclick="loadAdminUsers()">↻ ተጠቃሚዎችን አድስ</button>
-   <button class="action" onclick="loadAdminMessages()">↻ መልዕክቶችን አድስ</button><p id="adminStatus" class="small" role="status"></p>
-  </div>
-  <div class="card"><h3>👥 የተመዘገቡ ተጠቃሚዎች</h3><div id="adminUsers">እስካሁን አልተጫነም።</div></div>
-  <div class="card"><h3>💬 የGroup Chat መልዕክቶች</h3><div id="adminMessages">እስካሁን አልተጫነም።</div></div>
- </div><p class="small">ይህ ክፍል ለተፈቀደለት አስተዳዳሪ ብቻ ነው።</p>
+<h2>🛡️ Admin Dashboard</h2>
+<div class="card" id="adminLoginCard">
+<h3>የአስተዳዳሪ መግቢያ</h3><p class="small">የአስተዳዳሪ ኮድዎን ያስገቡ።</p>
+<input id="adminCodeInput" type="password" autocomplete="current-password" placeholder="Admin code">
+<button class="action" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="adminLoginMessage" class="small" role="status"></p>
+</div>
+<div id="adminPanel" style="display:none">
+<div class="card"><h3>የአስተዳዳሪ መቆጣጠሪያ</h3>
+<button class="secondary" onclick="adminLogout()">LOG OUT ADMIN</button>
+<button class="action" onclick="loadAdminUsers()">↻ ተጠቃሚዎችን አድስ</button>
+<button class="action" onclick="loadAdminMessages()">↻ መልዕክቶችን አድስ</button><p id="adminStatus" class="small" role="status"></p>
+</div>
+<div class="card"><h3>👥 የተመዘገቡ ተጠቃሚዎች</h3><div id="adminUsers">እስካሁን አልተጫነም።</div></div>
+<div class="card"><h3>💬 የGroup Chat መልዕክቶች</h3><div id="adminMessages">እስካሁን አልተጫነም።</div></div>
+</div>
+<p class="small">ይህ ክፍል ለተፈቀደለት አስተዳዳሪ ብቻ ነው።</p>
 </section>
 <footer>ETHIO JIHAD © 2026 — Learn, Connect and Share in Peace.</footer>
-
 </main>
 </div>
 </section>
-
 <script>
+
 let supabaseClient=null;
 let currentMode="login";
 let quizIndex=0;
@@ -510,780 +309,476 @@ let baselineReady=false;
 let noticeAudio=null;
 
 const questions=[
- {q:"የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?",a:5},
- {q:"የቁርአን ሱራዎች ስንት ናቸው?",a:114},
- {q:"የእምነት መሠረቶች ስንት ናቸው?",a:6}
+{q:"የእስልምና አምስቱ ምሰሶዎች ስንት ናቸው?",a:5},
+{q:"የቁርአን ሱራዎች ስንት ናቸው?",a:114},
+{q:"የእምነት መሠረቶች ስንት ናቸው?",a:6}
 ];
 
 async function initialize(){
- try{
-  const r=await fetch("/config",{cache:"no-store"});
-  if(!r.ok)throw Error("Configuration unavailable");
-
-  const c=await r.json();
-  if(!c.supabaseUrl||!c.supabaseKey)throw Error("Missing Supabase config");
-
-  supabaseClient=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);
-
-  supabaseClient.auth.onAuthStateChange((event,session)=>{
-   if(session?.user)showDashboard(session.user);
-   else if(event==="SIGNED_OUT")showWelcome();
-  });
-
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error)throw error;
-  if(data.session)showDashboard(data.session.user);
-
- }catch(e){
-  console.error(e);
-  document.getElementById("message").textContent="የስርዓቱ ግንኙነት አልተሳካም። Refresh ያድርጉ።";
- }
+try{
+const r=await fetch("/config",{cache:"no-store"});
+if(!r.ok)throw Error("Configuration unavailable");
+const c=await r.json();
+if(!c.supabaseUrl||!c.supabaseKey)throw Error("Missing Supabase config");
+supabaseClient=window.supabase.createClient(c.supabaseUrl,c.supabaseKey);
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+if(session?.user)showDashboard(session.user);
+else if(event==="SIGNED_OUT")showWelcome();
+});
+const {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
+if(data.session)showDashboard(data.session.user);
+}catch(e){
+console.error(e);
+document.getElementById("message").textContent="የስርዓቱ ግንኙነት አልተሳካም። Refresh ያድርጉ።";
+}
 }
 
 function openForm(type){
- currentMode=type;
- document.getElementById("formTitle").textContent=type==="login"?"LOGIN":"CREATE ACCOUNT";
-
- let n=document.getElementById("name");
- n.style.display=type==="signup"?"block":"none";
- n.required=type==="signup";
-
- document.getElementById("submitBtn").textContent=type==="login"?"LOGIN":"CREATE ACCOUNT";
- document.getElementById("message").textContent="";
- document.getElementById("dialog").style.display="flex";
+currentMode=type;
+document.getElementById("formTitle").textContent=type==="login"?"LOGIN":"CREATE ACCOUNT";
+let n=document.getElementById("name");
+n.style.display=type==="signup"?"block":"none";
+n.required=type==="signup";
+document.getElementById("submitBtn").textContent=type==="login"?"LOGIN":"CREATE ACCOUNT";
+document.getElementById("message").textContent="";
+document.getElementById("dialog").style.display="flex";
 }
-
-function closeForm(){
- document.getElementById("dialog").style.display="none";
-}
+function closeForm(){document.getElementById("dialog").style.display="none";}
 
 function showWelcome(){
- stopChatPolling();
- document.getElementById("app").style.display="none";
- document.getElementById("welcomePage").style.display="flex";
+stopChatPolling();
+adminLogout();
+document.getElementById("app").style.display="none";
+document.getElementById("welcomePage").style.display="flex";
 }
 
 function showDashboard(user){
- document.getElementById("welcomePage").style.display="none";
- closeForm();
- document.getElementById("app").style.display="block";
-
- let name=user.user_metadata?.full_name||user.user_metadata?.name||"ተጠቃሚ";
-
- document.getElementById("welcomeName").textContent="ሰላም "+name;
- document.getElementById("welcomeEmail").textContent=user.email||"";
- document.getElementById("profileName").textContent=name;
- document.getElementById("profileEmail").textContent=user.email||"";
-
- startChatPolling();
- loadChatMessages();
- updateNotifyStatus();
+document.getElementById("welcomePage").style.display="none";
+closeForm();
+document.getElementById("app").style.display="block";
+let name=user.user_metadata?.full_name||user.user_metadata?.name||"ተጠቃሚ";
+document.getElementById("welcomeName").textContent="ሰላም "+name;
+document.getElementById("welcomeEmail").textContent=user.email||"";
+document.getElementById("profileName").textContent=name;
+document.getElementById("profileEmail").textContent=user.email||"";
+startChatPolling();
+loadChatMessages();
+updateNotifyStatus();
 }
 
 function showPage(id,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(id)?.classList.add("active");
-
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(button)button.classList.add("active");
-
- window.scrollTo(0,0);
-
- if(id==="chat")loadChatMessages();
- if(id==="home")loadChatMessages();
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id)?.classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(button)button.classList.add("active");
+window.scrollTo(0,0);
+if(id==="chat")loadChatMessages();
+if(id==="home")loadChatMessages();
 }
-
-function openChatFromHome(){
- showPage("chat",document.querySelector('nav button[onclick*="chat"]'));
-}
+function openChatFromHome(){showPage("chat",document.querySelector('nav button[onclick*="chat"]'));}
 
 async function googleLogin(){
- if(!supabaseClient){
-  alert("Supabase ገና አልተገናኘም። Refresh ያድርጉ።");
-  return;
- }
-
- try{
-  let {error}=await supabaseClient.auth.signInWithOAuth({
-   provider:"google",
-   options:{redirectTo:window.location.origin}
-  });
-  if(error)throw error;
- }catch(e){
-  alert(e.message||"Google Login አልተሳካም።");
- }
+if(!supabaseClient){alert("Supabase ገና አልተገናኘም። Refresh ያድርጉ።");return;}
+try{
+let {error}=await supabaseClient.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
+if(error)throw error;
+}catch(e){alert(e.message||"Google Login አልተሳካም።");}
 }
 
 document.getElementById("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!supabaseClient)return;
-
- let email=document.getElementById("email").value.trim();
- let password=document.getElementById("password").value;
- let name=document.getElementById("name").value.trim();
- let btn=document.getElementById("submitBtn");
-
- btn.disabled=true;
- btn.textContent="PLEASE WAIT...";
-
- try{
-  if(currentMode==="signup"){
-   if(!name)throw Error("ስምዎን ያስገቡ።");
-
-   let {data,error}=await supabaseClient.auth.signUp({
-    email,password,
-    options:{data:{full_name:name}}
-   });
-
-   if(error)throw error;
-   if(data.session)showDashboard(data.user);
-   else document.getElementById("message").textContent="ምዝገባዎ ተሳክቷል። Email ያረጋግጡ።";
-
-  }else{
-   let {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-   if(error)throw error;
-   showDashboard(data.user);
-  }
-
- }catch(err){
-  document.getElementById("message").textContent=err.message||"ስህተት ተፈጥሯል።";
- }finally{
-  btn.disabled=false;
-  btn.textContent=currentMode==="login"?"LOGIN":"CREATE ACCOUNT";
- }
+e.preventDefault();
+if(!supabaseClient)return;
+let email=document.getElementById("email").value.trim();
+let password=document.getElementById("password").value;
+let name=document.getElementById("name").value.trim();
+let btn=document.getElementById("submitBtn");
+btn.disabled=true;
+btn.textContent="PLEASE WAIT...";
+try{
+if(currentMode==="signup"){
+if(!name)throw Error("ስምዎን ያስገቡ።");
+let {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{full_name:name}}});
+if(error)throw error;
+if(data.session)showDashboard(data.user);
+else document.getElementById("message").textContent="ምዝገባዎ ተሳክቷል። Email ያረጋግጡ።";
+}else{
+let {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+if(error)throw error;
+showDashboard(data.user);
+}
+}catch(err){
+document.getElementById("message").textContent=err.message||"ስህተት ተፈጥሯል።";
+}finally{
+btn.disabled=false;
+btn.textContent=currentMode==="login"?"LOGIN":"CREATE ACCOUNT";
+}
 });
- async function logout(){
- if(!supabaseClient)return;
- stopChatPolling();
- let {error}=await supabaseClient.auth.signOut();
- if(error){
-  alert("Logout አልተሳካም።");
-  return;
- }
- showWelcome();
+
+async function logout(){
+if(!supabaseClient)return;
+stopChatPolling();
+let {error}=await supabaseClient.auth.signOut();
+if(error){alert("Logout አልተሳካም።");return;}
+showWelcome();
 }
 
 async function getChatToken(){
- let {data,error}=await supabaseClient.auth.getSession();
- if(error)throw error;
- if(!data.session?.access_token)throw Error("እባክዎ Login ያድርጉ።");
- return data.session.access_token;
+let {data,error}=await supabaseClient.auth.getSession();
+if(error)throw error;
+if(!data.session?.access_token)throw Error("እባክዎ Login ያድርጉ።");
+return data.session.access_token;
 }
-
 async function chatFetch(url,options={}){
- let token=await getChatToken();
- return fetch(url,{
-  ...options,
-  headers:{
-   ...(options.headers||{}),
-   Authorization:"Bearer "+token
-  },
-  cache:"no-store"
- });
+let token=await getChatToken();
+return fetch(url,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+token},cache:"no-store"});
 }
-
 function setChatNotice(t,err=false){
- let el=document.getElementById("chatNotice");
- el.textContent=t;
- el.style.color=err?"#b00020":"#07543a";
+let el=document.getElementById("chatNotice");
+el.textContent=t;
+el.style.color=err?"#b00020":"#07543a";
 }
-
 function startChatPolling(){
- if(chatPollTimer)return;
- chatPollTimer=setInterval(()=>{
-  if(document.getElementById("app").style.display!=="none"){
-   loadChatMessages();
-  }
- },5000);
+if(chatPollTimer)return;
+chatPollTimer=setInterval(()=>{
+if(document.getElementById("app").style.display!=="none")loadChatMessages();
+},5000);
 }
-
 function stopChatPolling(){
- if(chatPollTimer){
-  clearInterval(chatPollTimer);
-  chatPollTimer=null;
- }
+if(chatPollTimer){clearInterval(chatPollTimer);chatPollTimer=null;}
 }
-
 function updateNotifyStatus(){
- let el=document.getElementById("notifyStatus");
- if(!el)return;
- el.textContent=("Notification" in window&&Notification.permission==="granted")
-  ?"🔔 ማሳወቂያ በርቷል"
-  :"ማሳወቂያ ገና አልበራም";
+let el=document.getElementById("notifyStatus");
+if(!el)return;
+el.textContent=("Notification" in window&&Notification.permission==="granted")?"🔔 ማሳወቂያ በርቷል":"ማሳወቂያ ገና አልበራም";
 }
-
 async function enableNotifications(){
- if(!("Notification" in window)){
-  alert("ይህ Browser Notification አይደግፍም።");
-  return;
- }
- let p=await Notification.requestPermission();
- updateNotifyStatus();
- if(p==="granted"){
-  try{
-   new Notification("ETHIO JIHAD",{body:"የመልዕክት ማሳወቂያ ተከፍቷል።"});
-  }catch(e){}
-  setChatNotice("የማሳወቂያ ፈቃድ ተሰጥቷል።");
- }else{
-  alert("በBrowser የNotification ፈቃድ ይፍቀዱ።");
- }
+if(!("Notification" in window)){alert("ይህ Browser Notification አይደግፍም።");return;}
+let p=await Notification.requestPermission();
+updateNotifyStatus();
+if(p==="granted"){
+try{new Notification("ETHIO JIHAD",{body:"የመልዕክት ማሳወቂያ ተከፍቷል።"});}catch(e){}
+setChatNotice("የማሳወቂያ ፈቃድ ተሰጥቷል።");
+}else{alert("በBrowser የNotification ፈቃድ ይፍቀዱ።");}
 }
-
 function playNotice(){
- try{
-  let AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  let c=new AC();
-  let o=c.createOscillator();
-  let g=c.createGain();
-  o.connect(g);
-  g.connect(c.destination);
-  o.frequency.value=880;
-  g.gain.setValueAtTime(.0001,c.currentTime);
-  g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);
-  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);
-  o.start();
-  o.stop(c.currentTime+.23);
-  o.onended=()=>c.close();
- }catch(e){}
+try{
+let AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+let c=new AC(),o=c.createOscillator(),g=c.createGain();
+o.connect(g);g.connect(c.destination);o.frequency.value=880;
+g.gain.setValueAtTime(.0001,c.currentTime);
+g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);
+g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);
+o.start();o.stop(c.currentTime+.23);o.onended=()=>c.close();
+}catch(e){}
 }
-
 function notifyNewMessage(m){
- let myName=document.getElementById("profileName").textContent;
- let sender=m.sender_name||"ETHIO JIHAD User";
- if(sender===myName)return;
- playNotice();
- if("Notification" in window&&Notification.permission==="granted"){
-  try{
-   new Notification("ETHIO JIHAD — አዲስ መልዕክት",{
-    body:sender+": "+(m.message_text||m.caption||"አዲስ ሚዲያ ልኳል")
-   });
-  }catch(e){}
- }
+let myName=document.getElementById("profileName").textContent;
+let sender=m.sender_name||"ETHIO JIHAD User";
+if(sender===myName)return;
+playNotice();
+if("Notification" in window&&Notification.permission==="granted"){
+try{new Notification("ETHIO JIHAD — አዲስ መልዕክት",{body:sender+": "+(m.message_text||m.caption||"አዲስ ሚዲያ ልኳል")});}catch(e){}
 }
-
+}
 async function loadChatMessages(){
- if(chatLoading||!supabaseClient)return;
- chatLoading=true;
- let box=document.getElementById("chatMessages");
- let wasNear=box.scrollHeight-box.scrollTop-box.clientHeight<100;
- try{
-  let r=await chatFetch("/api/chat/messages");
-  if(!r.ok){
-   throw Error(r.status===401?"Login ጊዜዎ አብቅቷል።":"መልዕክቶችን ማምጣት አልተቻለም።");
-  }
-  let data=await r.json();
-  let messages=Array.isArray(data.messages)?data.messages:[];
-  if(baselineReady&&lastSeenMessageId){
-   let idx=messages.findIndex(x=>String(x.id)===String(lastSeenMessageId));
-   let fresh=idx>=0?messages.slice(idx+1):[];
-   fresh.forEach(notifyNewMessage);
-  }
-  if(messages.length){
-   lastSeenMessageId=messages[messages.length-1].id;
-   baselineReady=true;
-  }
-  renderChatMessages(messages);
-  renderHomePreview(messages);
-  document.getElementById("chatStatus").textContent="🟢 Connected — Telegram Group";
-  if(wasNear)box.scrollTop=box.scrollHeight;
- }catch(e){
-  console.error(e);
-  document.getElementById("chatStatus").textContent="🔴 Connection problem";
-  setChatNotice(e.message,true);
- }finally{
-  chatLoading=false;
- }
+if(chatLoading||!supabaseClient)return;
+chatLoading=true;
+let box=document.getElementById("chatMessages");
+let wasNear=box.scrollHeight-box.scrollTop-box.clientHeight<100;
+try{
+let r=await chatFetch("/api/chat/messages");
+if(!r.ok)throw Error(r.status===401?"Login ጊዜዎ አብቅቷል።":"መልዕክቶችን ማምጣት አልተቻለም።");
+let data=await r.json();
+let messages=Array.isArray(data.messages)?data.messages:[];
+if(baselineReady&&lastSeenMessageId){
+let idx=messages.findIndex(x=>String(x.id)===String(lastSeenMessageId));
+let fresh=idx>=0?messages.slice(idx+1):[];
+fresh.forEach(notifyNewMessage);
+}
+if(messages.length){lastSeenMessageId=messages[messages.length-1].id;baselineReady=true;}
+renderChatMessages(messages);
+renderHomePreview(messages);
+document.getElementById("chatStatus").textContent="🟢 Connected — Telegram Group";
+if(wasNear)box.scrollTop=box.scrollHeight;
+}catch(e){
+console.error(e);
+document.getElementById("chatStatus").textContent="🔴 Connection problem";
+setChatNotice(e.message,true);
+}finally{chatLoading=false;}
 }
 
-/* Home page chat message preview */
 function renderHomePreview(messages){
- let el=document.getElementById("homeChatPreview");
- el.replaceChildren();
- let latest=messages.slice(-8);
- if(!latest.length){
-  el.textContent="ገና ምንም መልዕክት የለም።";
-  return;
- }
- latest.forEach(m=>{
-  let d=document.createElement("div");
-  d.className="preview-msg";
-  let b=document.createElement("b");
-  b.textContent=m.sender_name||"ተጠቃሚ";
-  let t=document.createElement("div");
-  t.textContent=m.message_text||m.caption||"📎 ሚዲያ";
-  let s=document.createElement("small");
-  s.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
-  d.append(b,t,s);
-  el.append(d);
- });
- el.scrollTop=el.scrollHeight;
+let el=document.getElementById("homeChatPreview");
+el.replaceChildren();
+let latest=messages.slice(-8);
+if(!latest.length){el.textContent="ገና ምንም መልዕክት የለም።";return;}
+latest.forEach(m=>{
+let d=document.createElement("div");d.className="preview-msg";
+let b=document.createElement("b");b.textContent=m.sender_name||"ተጠቃሚ";
+let t=document.createElement("div");t.textContent=m.message_text||m.caption||"📎 ሚዲያ";
+let s=document.createElement("small");s.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
+d.append(b,t,s);el.append(d);
+});
+el.scrollTop=el.scrollHeight;
 }
-
 function renderChatMessages(messages){
- let box=document.getElementById("chatMessages");
- box.replaceChildren();
- if(!messages.length){
-  let p=document.createElement("p");
-  p.className="small";
-  p.textContent="ገና ምንም መልዕክት የለም። የመጀመሪያውን መልዕክት ይላኩ።";
-  box.append(p);
-  return;
- }
- let myName=document.getElementById("profileName").textContent;
- messages.forEach(m=>{
-  let item=document.createElement("div");
-  item.className="chat-message"+(m.sender_name===myName?" mine":"");
-  let sender=document.createElement("div");
-  sender.className="chat-sender";
-  sender.textContent=m.sender_name||"ETHIO JIHAD User";
-  let body=document.createElement("div");
-  body.className="chat-body";
-  body.textContent=m.message_text||m.caption||"";
-  item.append(sender);
-  if(body.textContent)item.append(body);
-  if(m.media_type){
-   let media=document.createElement("div");
-   media.className="small";
-   media.textContent="📎 Media";
-   item.append(media);
-  }
-  let time=document.createElement("div");
-  time.className="chat-time";
-  let date=m.created_at?new Date(m.created_at):null;
-  time.textContent=date&&!isNaN(date)?date.toLocaleString():"";
-  item.append(time);
-  box.append(item);
- });
+let box=document.getElementById("chatMessages");
+box.replaceChildren();
+if(!messages.length){
+let p=document.createElement("p");p.className="small";
+p.textContent="ገና ምንም መልዕክት የለም። የመጀመሪያውን መልዕክት ይላኩ።";
+box.append(p);return;
 }
-
+let myName=document.getElementById("profileName").textContent;
+messages.forEach(m=>{
+let item=document.createElement("div");
+item.className="chat-message"+(m.sender_name===myName?" mine":"");
+let sender=document.createElement("div");sender.className="chat-sender";
+sender.textContent=m.sender_name||"ETHIO JIHAD User";
+let body=document.createElement("div");body.className="chat-body";
+body.textContent=m.message_text||m.caption||"";
+item.append(sender);if(body.textContent)item.append(body);
+if(m.media_type){let media=document.createElement("div");media.className="small";media.textContent="📎 Media";item.append(media);}
+let time=document.createElement("div");time.className="chat-time";
+let date=m.created_at?new Date(m.created_at):null;
+time.textContent=date&&!isNaN(date)?date.toLocaleString():"";
+item.append(time);box.append(item);
+});
+}
 document.getElementById("chatFile").addEventListener("change",e=>{
- let f=e.target.files[0];
- document.getElementById("chatPreview").textContent=
-  f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"";
- if(f&&f.size>15*1048576){
-  setChatNotice("ፋይሉ ከ15MB በላይ ነው።",true);
-  e.target.value="";
- }
+let f=e.target.files[0];
+document.getElementById("chatPreview").textContent=f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"";
+if(f&&f.size>15*1048576){setChatNotice("ፋይሉ ከ15MB በላይ ነው።",true);e.target.value="";}
 });
-
 function fileToDataUrl(file){
- return new Promise((resolve,reject)=>{
-  let r=new FileReader();
-  r.onload=()=>resolve(r.result);
-  r.onerror=()=>reject(Error("ፋይሉን ማንበብ አልተቻለም።"));
-  r.readAsDataURL(file);
- });
+return new Promise((resolve,reject)=>{
+let r=new FileReader();r.onload=()=>resolve(r.result);
+r.onerror=()=>reject(Error("ፋይሉን ማንበብ አልተቻለም።"));
+r.readAsDataURL(file);
+});
 }
-
 function detectMediaType(f){
- if(f.type.startsWith("image/"))return"photo";
- if(f.type.startsWith("video/"))return"video";
- if(f.type.startsWith("audio/"))return"voice";
- throw Error("Photo፣ Video ወይም Audio ብቻ ይምረጡ።");
+if(f.type.startsWith("image/"))return"photo";
+if(f.type.startsWith("video/"))return"video";
+if(f.type.startsWith("audio/"))return"voice";
+throw Error("Photo፣ Video ወይም Audio ብቻ ይምረጡ።");
 }
-
 async function sendChatMessage(){
- if(chatSending)return;
- let input=document.getElementById("chatInput");
- let fi=document.getElementById("chatFile");
- let file=fi.files[0];
- let txt=input.value.trim();
- if(!txt&&!file){
-  setChatNotice("መልዕክት ወይም ፋይል ያስገቡ።",true);
-  return;
- }
- let btn=document.getElementById("sendChatBtn");
- chatSending=true;
- btn.disabled=true;
- btn.textContent="SENDING...";
- try{
-  let payload;
-  if(file){
-   if(file.size>15*1048576)throw Error("ፋይሉ ከ15MB በላይ ነው።");
-   payload={
-    type:detectMediaType(file),
-    text:txt,
-    mimeType:file.type||"application/octet-stream",
-    data:await fileToDataUrl(file)
-   };
-  }else{
-   payload={type:"text",text:txt};
-  }
-    let r=await chatFetch("/api/chat/send",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(payload)
-  });
-
-  let result=await r.json().catch(()=>({}));
-
-  if(!r.ok||result.success!==true){
-   throw Error(result.error||result.message||"መልዕክቱ አልተላከም።");
-  }
-
-  input.value="";
-  fi.value="";
-  document.getElementById("chatPreview").textContent="";
-
-  setChatNotice("መልዕክቱ ተልኳል።");
-  await loadChatMessages();
-
- }catch(e){
-  setChatNotice(e.message,true);
- }finally{
-  chatSending=false;
-  btn.disabled=false;
-  btn.textContent="SEND";
- }
+if(chatSending)return;
+let input=document.getElementById("chatInput");
+let fi=document.getElementById("chatFile");
+let file=fi.files[0],txt=input.value.trim();
+if(!txt&&!file){setChatNotice("መልዕክት ወይም ፋይል ያስገቡ።",true);return;}
+let btn=document.getElementById("sendChatBtn");
+chatSending=true;btn.disabled=true;btn.textContent="SENDING...";
+try{
+let payload;
+if(file){
+if(file.size>15*1048576)throw Error("ፋይሉ ከ15MB በላይ ነው።");
+payload={type:detectMediaType(file),text:txt,mimeType:file.type||"application/octet-stream",data:await fileToDataUrl(file)};
+}else{payload={type:"text",text:txt};}
+let r=await chatFetch("/api/chat/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+let result=await r.json().catch(()=>({}));
+if(!r.ok||result.success!==true)throw Error(result.error||result.message||"መልዕክቱ አልተላከም።");
+input.value="";fi.value="";
+document.getElementById("chatPreview").textContent="";
+setChatNotice("መልዕክቱ ተልኳል።");
+await loadChatMessages();
+}catch(e){setChatNotice(e.message,true);}
+finally{chatSending=false;btn.disabled=false;btn.textContent="SEND";}
 }
-
-/* Send text directly from the homepage chat */
 async function sendHomeChatMessage(){
- let homeInput=document.getElementById("homeChatInput");
- let text=homeInput.value.trim();
- let btn=document.getElementById("homeSendChatBtn");
-
- if(!text){
-  homeInput.focus();
-  return;
- }
-
- if(chatSending)return;
-
- let mainInput=document.getElementById("chatInput");
-
- mainInput.value=text;
-
- btn.disabled=true;
- btn.textContent="SENDING...";
-
- try{
-  await sendChatMessage();
-
-  if(mainInput.value===""){
-   homeInput.value="";
-  }
- }finally{
-  btn.disabled=false;
-  btn.textContent="➤ SEND MESSAGE";
- }
+let homeInput=document.getElementById("homeChatInput");
+let text=homeInput.value.trim();
+let btn=document.getElementById("homeSendChatBtn");
+if(!text){homeInput.focus();return;}
+if(chatSending)return;
+let mainInput=document.getElementById("chatInput");
+mainInput.value=text;
+btn.disabled=true;btn.textContent="SENDING...";
+try{
+await sendChatMessage();
+if(mainInput.value==="")homeInput.value="";
+}finally{btn.disabled=false;btn.textContent="➤ SEND MESSAGE";}
 }
-
 document.getElementById("homeChatInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendHomeChatMessage();
- }
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendHomeChatMessage();}
 });
-
 document.getElementById("chatInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendChatMessage();
- }
+if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChatMessage();}
 });
-
 async function toggleVoiceRecording(){
- let btn=document.getElementById("recordBtn");
-
- if(voiceRecorder&&voiceRecorder.state==="recording"){
-  voiceRecorder.stop();
-  btn.textContent="🎙️ Record Voice";
-  return;
- }
-
- try{
-  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-   throw Error("ይህ Browser Voice Recording አይደግፍም።");
-  }
-
-  voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  voiceChunks=[];
-  voiceRecorder=new MediaRecorder(voiceStream);
-
-  voiceRecorder.ondataavailable=e=>{
-   if(e.data?.size)voiceChunks.push(e.data);
-  };
-
-  voiceRecorder.onstop=async()=>{
-   try{
-    let blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});
-
-    if(blob.size>15*1048576)throw Error("Voice ፋይሉ ከ15MB በላይ ነው።");
-
-    let f=new File([blob],"voice-message.webm",{type:blob.type});
-    let dt=new DataTransfer();
-    dt.items.add(f);
-
-    document.getElementById("chatFile").files=dt.files;
-    document.getElementById("chatPreview").textContent="Voice ተቀርጿል። SEND ይጫኑ።";
-
-    setChatNotice("Voice ተቀርጿል።");
-
-   }catch(e){
-    setChatNotice(e.message,true);
-   }finally{
-    voiceStream?.getTracks().forEach(t=>t.stop());
-    voiceStream=null;
-   }
-  };
-
-  voiceRecorder.start();
-  btn.textContent="⏹ Stop Recording";
-  setChatNotice("Voice በመቅረጽ ላይ ነው።");
-
- }catch(e){
-  voiceStream?.getTracks().forEach(t=>t.stop());
-  voiceStream=null;
-  setChatNotice(e.message,true);
- }
+let btn=document.getElementById("recordBtn");
+if(voiceRecorder&&voiceRecorder.state==="recording"){
+voiceRecorder.stop();btn.textContent="🎙️ Record Voice";return;
 }
- let adminSessionToken = "";
-
-async function adminRequest(url, options={}){
- if(!adminSessionToken)throw Error("እባክዎ እንደ Admin ይግቡ።");
- const r=await fetch(url,{
-  ...options,
-  headers:{
-   ...(options.headers||{}),
-   Authorization:"Bearer "+adminSessionToken
-  },
-  cache:"no-store"
- });
- const data=await r.json().catch(()=>({}));
- if(!r.ok)throw Error(data.error||"ጥያቄው አልተሳካም።");
- return data;
+try{
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error("ይህ Browser Voice Recording አይደግፍም።");
+voiceStream=await navigator.mediaDevices.getUserMedia({audio:true});
+voiceChunks=[];voiceRecorder=new MediaRecorder(voiceStream);
+voiceRecorder.ondataavailable=e=>{if(e.data?.size)voiceChunks.push(e.data);};
+voiceRecorder.onstop=async()=>{
+try{
+let blob=new Blob(voiceChunks,{type:voiceRecorder.mimeType||"audio/webm"});
+if(blob.size>15*1048576)throw Error("Voice ፋይሉ ከ15MB በላይ ነው።");
+let f=new File([blob],"voice-message.webm",{type:blob.type});
+let dt=new DataTransfer();dt.items.add(f);
+document.getElementById("chatFile").files=dt.files;
+document.getElementById("chatPreview").textContent="Voice ተቀርጿል። SEND ይጫኑ።";
+setChatNotice("Voice ተቀርጿል።");
+}catch(e){setChatNotice(e.message,true);}
+finally{voiceStream?.getTracks().forEach(t=>t.stop());voiceStream=null;}
+};
+voiceRecorder.start();btn.textContent="⏹ Stop Recording";
+setChatNotice("Voice በመቅረጽ ላይ ነው።");
+}catch(e){
+voiceStream?.getTracks().forEach(t=>t.stop());voiceStream=null;
+setChatNotice(e.message,true);
+}
 }
 
+let adminSessionToken="";
+async function adminRequest(url,options={}){
+if(!adminSessionToken)throw Error("እባክዎ እንደ Admin ይግቡ።");
+const r=await fetch(url,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+adminSessionToken},cache:"no-store"});
+const data=await r.json().catch(()=>({}));
+if(!r.ok)throw Error(data.error||"ጥያቄው አልተሳካም።");
+return data;
+}
 async function adminLogin(){
- const message=document.getElementById("adminLoginMessage");
- message.textContent="በመግባት ላይ...";
- try{
-  const r=await fetch("/api/admin/login",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    code:document.getElementById("adminCodeInput").value
-   })
-  });
-  const data=await r.json().catch(()=>({}));
-  if(!r.ok||!data.token)throw Error(data.error||"Admin login አልተሳካም።");
-
-  adminSessionToken=data.token;
-  document.getElementById("adminLoginCard").style.display="none";
-  document.getElementById("adminPanel").style.display="block";
-  message.textContent="";
-  document.getElementById("adminStatus").textContent="Admin በትክክል ገብተዋል።";
-
-  await Promise.all([loadAdminUsers(),loadAdminMessages()]);
- }catch(e){
-  message.textContent=e.message;
- }
+const message=document.getElementById("adminLoginMessage");
+const codeInput=document.getElementById("adminCodeInput");
+message.textContent="በመግባት ላይ...";
+try{
+const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:codeInput.value})});
+const data=await r.json().catch(()=>({}));
+if(!r.ok||!data.token)throw Error(data.error||"Admin login አልተሳካም።");
+adminSessionToken=data.token;
+codeInput.value="";
+document.getElementById("adminLoginCard").style.display="none";
+document.getElementById("adminPanel").style.display="block";
+message.textContent="";
+document.getElementById("adminStatus").textContent="Admin በትክክል ገብተዋል።";
+await Promise.all([loadAdminUsers(),loadAdminMessages()]);
+}catch(e){
+adminSessionToken="";
+message.textContent=e.message;
 }
-
+}
 function adminLogout(){
- adminSessionToken="";
- document.getElementById("adminPanel").style.display="none";
- document.getElementById("adminLoginCard").style.display="block";
- document.getElementById("adminCodeInput").value="";
- document.getElementById("adminLoginMessage").textContent="ከAdmin ወጥተዋል።";
+adminSessionToken="";
+document.getElementById("adminPanel").style.display="none";
+document.getElementById("adminLoginCard").style.display="block";
+document.getElementById("adminCodeInput").value="";
+document.getElementById("adminLoginMessage").textContent="ከAdmin ወጥተዋል።";
 }
-
 async function loadAdminUsers(){
- const box=document.getElementById("adminUsers");
- box.textContent="በመጫን ላይ...";
- try{
-  const data=await adminRequest("/api/admin/users?page=1");
-  box.replaceChildren();
-
-  if(!data.users?.length){
-   box.textContent="ተጠቃሚ አልተገኘም።";
-   return;
-  }
-
-  data.users.forEach(u=>{
-   const card=document.createElement("div");
-   card.className="card";
-
-   const name=document.createElement("b");
-   name.textContent=u.name||"ስም ያልተገለጸ";
-
-   const email=document.createElement("p");
-   email.textContent=u.email||"Email የለም";
-
-   const date=document.createElement("p");
-   date.className="small";
-   date.textContent="Joined: "+(u.created_at?new Date(u.created_at).toLocaleString():"");
-
-   const state=document.createElement("p");
-   state.textContent=u.banned?"⛔ BLOCKED":"🟢 ACTIVE";
-
-   const btn=document.createElement("button");
-   btn.className=u.banned?"secondary":"action";
-   btn.textContent=u.banned?"UNBLOCK USER":"BLOCK USER";
-   btn.onclick=()=>changeUserBan(u.id,!!u.banned);
-
-   card.append(name,email,date,state,btn);
-   box.append(card);
-  });
- }catch(e){
-  box.textContent=e.message;
- }
+const box=document.getElementById("adminUsers");
+box.textContent="በመጫን ላይ...";
+try{
+const data=await adminRequest("/api/admin/users?page=1");
+box.replaceChildren();
+if(!data.users?.length){box.textContent="ተጠቃሚ አልተገኘም።";return;}
+data.users.forEach(u=>{
+const card=document.createElement("div");card.className="card";
+const name=document.createElement("b");name.textContent=u.name||"ስም ያልተገለጸ";
+const email=document.createElement("p");email.textContent=u.email||"Email የለም";
+const date=document.createElement("p");date.className="small";
+date.textContent="Joined: "+(u.created_at?new Date(u.created_at).toLocaleString():"");
+const state=document.createElement("p");state.textContent=u.banned?"⛔ BLOCKED":"🟢 ACTIVE";
+const btn=document.createElement("button");
+btn.className=u.banned?"secondary":"action";
+btn.textContent=u.banned?"UNBLOCK CHAT ACCESS":"BLOCK CHAT ACCESS";
+btn.onclick=()=>changeUserBan(u.id,!!u.banned);
+card.append(name,email,date,state,btn);box.append(card);
+});
+}catch(e){box.textContent=e.message;}
 }
-
 async function changeUserBan(id,banned){
- if(!confirm(banned?"ይህን ተጠቃሚ Unblock ማድረግ ይፈልጋሉ?":"ይህን ተጠቃሚ Block ማድረግ ይፈልጋሉ?"))return;
-
- try{
-  await adminRequest("/api/admin/users/"+encodeURIComponent(id)+"/ban",{
-   method:banned?"DELETE":"POST",
-   headers:{"Content-Type":"application/json"},
-   body:banned?undefined:JSON.stringify({reason:"Admin block"})
-  });
-  await loadAdminUsers();
- }catch(e){
-  alert(e.message);
- }
+if(!confirm(banned?"የዚህን ተጠቃሚ Chat መዳረሻ መመለስ ይፈልጋሉ?":"የዚህን ተጠቃሚ Chat መዳረሻ ማገድ ይፈልጋሉ?"))return;
+try{
+await adminRequest("/api/admin/users/"+encodeURIComponent(id)+"/ban",{
+method:banned?"DELETE":"POST",
+headers:{"Content-Type":"application/json"},
+body:banned?undefined:JSON.stringify({reason:"Admin block"})
+});
+await loadAdminUsers();
+}catch(e){alert(e.message);}
 }
-
 async function loadAdminMessages(){
- const box=document.getElementById("adminMessages");
- box.textContent="በመጫን ላይ...";
- try{
-  const data=await adminRequest("/api/admin/messages");
-  box.replaceChildren();
-
-  if(!data.messages?.length){
-   box.textContent="መልዕክት አልተገኘም።";
-   return;
-  }
-
-  data.messages.forEach(m=>{
-   const card=document.createElement("div");
-   card.className="card";
-
-   const sender=document.createElement("b");
-   sender.textContent=m.sender_name||"ተጠቃሚ";
-
-   const body=document.createElement("p");
-   body.textContent=m.message_text||"Media message";
-
-   const date=document.createElement("p");
-   date.className="small";
-   date.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
-
-   const btn=document.createElement("button");
-   btn.className="secondary";
-   btn.textContent="🗑️ DELETE MESSAGE";
-   btn.onclick=()=>deleteAdminMessage(m.id);
-
-   card.append(sender,body,date,btn);
-   box.append(card);
-  });
- }catch(e){
-  box.textContent=e.message;
- }
+const box=document.getElementById("adminMessages");
+box.textContent="በመጫን ላይ...";
+try{
+const data=await adminRequest("/api/admin/messages");
+box.replaceChildren();
+if(!data.messages?.length){box.textContent="መልዕክት አልተገኘም።";return;}
+data.messages.forEach(m=>{
+const card=document.createElement("div");card.className="card";
+const sender=document.createElement("b");sender.textContent=m.sender_name||"ተጠቃሚ";
+const body=document.createElement("p");body.textContent=m.message_text||"Media message";
+const date=document.createElement("p");date.className="small";
+date.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
+const btn=document.createElement("button");btn.className="secondary";
+btn.textContent="🗑️ DELETE MESSAGE";
+btn.onclick=()=>deleteAdminMessage(m.id);
+card.append(sender,body,date,btn);box.append(card);
+});
+}catch(e){box.textContent=e.message;}
 }
-
 async function deleteAdminMessage(id){
- if(!confirm("ይህን መልዕክት ከTelegram ግሩፕና ከድረገፁ ማጥፋት ይፈልጋሉ?"))return;
-
- try{
-  await adminRequest("/api/admin/messages/"+encodeURIComponent(id),{
-   method:"DELETE"
-  });
-  await loadAdminMessages();
- }catch(e){
-  alert(e.message);
- }
+if(!confirm("ይህን መልዕክት ከTelegram ግሩፕና ከድረገፁ ማጥፋት ይፈልጋሉ?"))return;
+try{
+await adminRequest("/api/admin/messages/"+encodeURIComponent(id),{method:"DELETE"});
+await loadAdminMessages();
+}catch(e){alert(e.message);}
 }
-
 async function setupSurahs(){
- let s=document.getElementById("surahSelect");
-
- try{
-  let r=await fetch("https://api.alquran.cloud/v1/surah");
-  let j=await r.json();
-
-  if(j.code!==200)throw Error();
-
-  j.data.forEach(x=>{
-   let o=document.createElement("option");
-   o.value=x.number;
-   o.textContent=x.number+". "+x.englishName+" — "+x.name;
-   s.append(o);
-  });
-
- }catch(e){
-  let o=document.createElement("option");
-  o.textContent="የቁርአን ምንጭ አልተገናኘም";
-  s.append(o);
- }
+let s=document.getElementById("surahSelect");
+try{
+let r=await fetch("https://api.alquran.cloud/v1/surah");
+let j=await r.json();
+if(j.code!==200)throw Error();
+j.data.forEach(x=>{
+let o=document.createElement("option");
+o.value=x.number;o.textContent=x.number+". "+x.englishName+" — "+x.name;s.append(o);
+});
+}catch(e){
+let o=document.createElement("option");o.textContent="የቁርአን ምንጭ አልተገናኘም";s.append(o);
 }
-
+}
 async function loadSurah(){
- let n=document.getElementById("surahSelect").value;
- let b=document.getElementById("surahText");
-
- if(!n){
-  b.textContent="እባክዎ ሱራ ይምረጡ።";
-  return;
- }
-
- b.textContent="በመጫን ላይ...";
-
- try{
-  let r=await fetch("https://api.alquran.cloud/v1/surah/"+n+"/editions/quran-uthmani,en.sahih");
-  let j=await r.json();
-
-  if(j.code!==200)throw Error();
-
-  let ar=j.data[0].ayahs;
-  let en=j.data[1].ayahs;
-
-  b.replaceChildren();
-
-  let h=document.createElement("h3");
-  h.textContent=j.data[0].englishName+" — "+j.data[0].name;
-  b.append(h);
-
-  ar.forEach((a,i)=>{
-   let x=document.createElement("p");
-   x.className="arabic";
-   x.textContent=a.text+" ۞ "+a.numberInSurah;
-
-   let y=document.createElement("p");
-   y.style.marginBottom="18px";
-   y.textContent=en[i]?.text||"";
-
-   b.append(x,y);
-  });
-
- }catch(e){
-  b.textContent="ሱራውን ማምጣት አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።";
- }
+let n=document.getElementById("surahSelect").value;
+let b=document.getElementById("surahText");
+if(!n){b.textContent="እባክዎ ሱራ ይምረጡ።";return;}
+b.textContent="በመጫን ላይ...";
+try{
+let r=await fetch("https://api.alquran.cloud/v1/surah/"+n+"/editions/quran-uthmani,en.sahih");
+let j=await r.json();
+if(j.code!==200)throw Error();
+let ar=j.data[0].ayahs,en=j.data[1].ayahs;
+b.replaceChildren();
+let h=document.createElement("h3");h.textContent=j.data[0].englishName+" — "+j.data[0].name;b.append(h);
+ar.forEach((a,i)=>{
+let x=document.createElement("p");x.className="arabic";x.textContent=a.text+" ۞ "+a.numberInSurah;
+let y=document.createElement("p");y.style.marginBottom="18px";y.textContent=en[i]?.text||"";
+b.append(x,y);
+});
+}catch(e){b.textContent="ሱራውን ማምጣት አልተቻለም። ኢንተርኔትዎን ያረጋግጡ።";}
 }
-
 function answer(v){
- let r=document.getElementById("quizResult");
-
- r.textContent=v===questions[quizIndex].a
-  ?"ትክክል! ጥሩ ስራ።"
-  :"ትክክለኛው መልስ "+questions[quizIndex].a+" ነው።";
-
- r.style.color=v===questions[quizIndex].a?"green":"#a02";
+let r=document.getElementById("quizResult");
+r.textContent=v===questions[quizIndex].a?"ትክክል! ጥሩ ስራ።":"ትክክለኛው መልስ "+questions[quizIndex].a+" ነው።";
+r.style.color=v===questions[quizIndex].a?"green":"#a02";
 }
-
 function nextQuestion(){
- quizIndex=(quizIndex+1)%questions.length;
- document.getElementById("question").textContent=questions[quizIndex].q;
- document.getElementById("quizResult").textContent="";
+quizIndex=(quizIndex+1)%questions.length;
+document.getElementById("question").textContent=questions[quizIndex].q;
+document.getElementById("quizResult").textContent="";
 }
-
 setupSurahs();
 initialize();
 </script>
-
 </body>
 </html>
