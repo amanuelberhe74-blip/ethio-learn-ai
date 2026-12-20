@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="am">
 <head>
@@ -278,6 +277,7 @@ footer{text-align:center;padding:20px;color:#718277;font-size:12px}
  <button onclick="showPage('groups',this)">👥 Groups</button>
  <button onclick="showPage('chat',this)">💬 Chat</button>
  <button onclick="showPage('profile',this)">👤 Profile</button>
+ <button onclick="showPage('admin',this)">🛡️ Admin</button>
 </nav>
 
 <main>
@@ -339,7 +339,6 @@ footer{text-align:center;padding:20px;color:#718277;font-size:12px}
   <div class="tile" onclick="showPage('quiz')"><span>📝</span><b>ፈተና</b><small>Quiz</small></div>
  </div>
 </section>
-
 <section class="page" id="quran">
  <h2>📖 ቁርአን ማዕከል</h2>
  <div class="card">
@@ -472,6 +471,23 @@ footer{text-align:center;padding:20px;color:#718277;font-size:12px}
  </div>
 </section>
 
+<section class="page" id="admin">
+ <h2>🛡️ Admin Dashboard</h2>
+ <div class="card" id="adminLoginCard">
+  <h3>የአስተዳዳሪ መግቢያ</h3><p class="small">የአስተዳዳሪ ኮድዎን ያስገቡ።</p>
+  <input id="adminCodeInput" type="password" autocomplete="current-password" placeholder="Admin code">
+  <button class="action" onclick="adminLogin()">LOGIN AS ADMIN</button><p id="adminLoginMessage" class="small" role="status"></p>
+ </div>
+ <div id="adminPanel" style="display:none">
+  <div class="card"><h3>የአስተዳዳሪ መቆጣጠሪያ</h3>
+   <button class="secondary" onclick="adminLogout()">LOG OUT ADMIN</button>
+   <button class="action" onclick="loadAdminUsers()">↻ ተጠቃሚዎችን አድስ</button>
+   <button class="action" onclick="loadAdminMessages()">↻ መልዕክቶችን አድስ</button><p id="adminStatus" class="small" role="status"></p>
+  </div>
+  <div class="card"><h3>👥 የተመዘገቡ ተጠቃሚዎች</h3><div id="adminUsers">እስካሁን አልተጫነም።</div></div>
+  <div class="card"><h3>💬 የGroup Chat መልዕክቶች</h3><div id="adminMessages">እስካሁን አልተጫነም።</div></div>
+ </div><p class="small">ይህ ክፍል ለተፈቀደለት አስተዳዳሪ ብቻ ነው።</p>
+</section>
 <footer>ETHIO JIHAD © 2026 — Learn, Connect and Share in Peace.</footer>
 
 </main>
@@ -636,18 +652,14 @@ document.getElementById("authForm").addEventListener("submit",async e=>{
   btn.textContent=currentMode==="login"?"LOGIN":"CREATE ACCOUNT";
  }
 });
-
-async function logout(){
+ async function logout(){
  if(!supabaseClient)return;
-
  stopChatPolling();
-
  let {error}=await supabaseClient.auth.signOut();
  if(error){
   alert("Logout አልተሳካም።");
   return;
  }
-
  showWelcome();
 }
 
@@ -660,7 +672,6 @@ async function getChatToken(){
 
 async function chatFetch(url,options={}){
  let token=await getChatToken();
-
  return fetch(url,{
   ...options,
   headers:{
@@ -679,7 +690,6 @@ function setChatNotice(t,err=false){
 
 function startChatPolling(){
  if(chatPollTimer)return;
-
  chatPollTimer=setInterval(()=>{
   if(document.getElementById("app").style.display!=="none"){
    loadChatMessages();
@@ -697,7 +707,6 @@ function stopChatPolling(){
 function updateNotifyStatus(){
  let el=document.getElementById("notifyStatus");
  if(!el)return;
-
  el.textContent=("Notification" in window&&Notification.permission==="granted")
   ?"🔔 ማሳወቂያ በርቷል"
   :"ማሳወቂያ ገና አልበራም";
@@ -708,15 +717,12 @@ async function enableNotifications(){
   alert("ይህ Browser Notification አይደግፍም።");
   return;
  }
-
  let p=await Notification.requestPermission();
  updateNotifyStatus();
-
  if(p==="granted"){
   try{
    new Notification("ETHIO JIHAD",{body:"የመልዕክት ማሳወቂያ ተከፍቷል።"});
   }catch(e){}
-
   setChatNotice("የማሳወቂያ ፈቃድ ተሰጥቷል።");
  }else{
   alert("በBrowser የNotification ፈቃድ ይፍቀዱ።");
@@ -727,18 +733,15 @@ function playNotice(){
  try{
   let AC=window.AudioContext||window.webkitAudioContext;
   if(!AC)return;
-
   let c=new AC();
   let o=c.createOscillator();
   let g=c.createGain();
-
   o.connect(g);
   g.connect(c.destination);
   o.frequency.value=880;
   g.gain.setValueAtTime(.0001,c.currentTime);
   g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);
   g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);
-
   o.start();
   o.stop(c.currentTime+.23);
   o.onended=()=>c.close();
@@ -748,11 +751,8 @@ function playNotice(){
 function notifyNewMessage(m){
  let myName=document.getElementById("profileName").textContent;
  let sender=m.sender_name||"ETHIO JIHAD User";
-
  if(sender===myName)return;
-
  playNotice();
-
  if("Notification" in window&&Notification.permission==="granted"){
   try{
    new Notification("ETHIO JIHAD — አዲስ መልዕክት",{
@@ -764,40 +764,29 @@ function notifyNewMessage(m){
 
 async function loadChatMessages(){
  if(chatLoading||!supabaseClient)return;
-
  chatLoading=true;
-
  let box=document.getElementById("chatMessages");
  let wasNear=box.scrollHeight-box.scrollTop-box.clientHeight<100;
-
  try{
   let r=await chatFetch("/api/chat/messages");
-
   if(!r.ok){
    throw Error(r.status===401?"Login ጊዜዎ አብቅቷል።":"መልዕክቶችን ማምጣት አልተቻለም።");
   }
-
   let data=await r.json();
   let messages=Array.isArray(data.messages)?data.messages:[];
-
   if(baselineReady&&lastSeenMessageId){
    let idx=messages.findIndex(x=>String(x.id)===String(lastSeenMessageId));
    let fresh=idx>=0?messages.slice(idx+1):[];
    fresh.forEach(notifyNewMessage);
   }
-
   if(messages.length){
    lastSeenMessageId=messages[messages.length-1].id;
    baselineReady=true;
   }
-
   renderChatMessages(messages);
   renderHomePreview(messages);
-
   document.getElementById("chatStatus").textContent="🟢 Connected — Telegram Group";
-
   if(wasNear)box.scrollTop=box.scrollHeight;
-
  }catch(e){
   console.error(e);
   document.getElementById("chatStatus").textContent="🔴 Connection problem";
@@ -811,38 +800,29 @@ async function loadChatMessages(){
 function renderHomePreview(messages){
  let el=document.getElementById("homeChatPreview");
  el.replaceChildren();
-
  let latest=messages.slice(-8);
-
  if(!latest.length){
   el.textContent="ገና ምንም መልዕክት የለም።";
   return;
  }
-
  latest.forEach(m=>{
   let d=document.createElement("div");
   d.className="preview-msg";
-
   let b=document.createElement("b");
   b.textContent=m.sender_name||"ተጠቃሚ";
-
   let t=document.createElement("div");
   t.textContent=m.message_text||m.caption||"📎 ሚዲያ";
-
   let s=document.createElement("small");
   s.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
-
   d.append(b,t,s);
   el.append(d);
  });
-
  el.scrollTop=el.scrollHeight;
 }
 
 function renderChatMessages(messages){
  let box=document.getElementById("chatMessages");
  box.replaceChildren();
-
  if(!messages.length){
   let p=document.createElement("p");
   p.className="small";
@@ -850,38 +830,28 @@ function renderChatMessages(messages){
   box.append(p);
   return;
  }
-
  let myName=document.getElementById("profileName").textContent;
-
  messages.forEach(m=>{
   let item=document.createElement("div");
   item.className="chat-message"+(m.sender_name===myName?" mine":"");
-
   let sender=document.createElement("div");
   sender.className="chat-sender";
   sender.textContent=m.sender_name||"ETHIO JIHAD User";
-
   let body=document.createElement("div");
   body.className="chat-body";
   body.textContent=m.message_text||m.caption||"";
-
   item.append(sender);
-
   if(body.textContent)item.append(body);
-
   if(m.media_type){
    let media=document.createElement("div");
    media.className="small";
    media.textContent="📎 Media";
    item.append(media);
   }
-
   let time=document.createElement("div");
   time.className="chat-time";
-
   let date=m.created_at?new Date(m.created_at):null;
   time.textContent=date&&!isNaN(date)?date.toLocaleString():"";
-
   item.append(time);
   box.append(item);
  });
@@ -889,10 +859,8 @@ function renderChatMessages(messages){
 
 document.getElementById("chatFile").addEventListener("change",e=>{
  let f=e.target.files[0];
-
  document.getElementById("chatPreview").textContent=
   f?f.name+" ("+(f.size/1048576).toFixed(2)+" MB)":"";
-
  if(f&&f.size>15*1048576){
   setChatNotice("ፋይሉ ከ15MB በላይ ነው።",true);
   e.target.value="";
@@ -917,29 +885,22 @@ function detectMediaType(f){
 
 async function sendChatMessage(){
  if(chatSending)return;
-
  let input=document.getElementById("chatInput");
  let fi=document.getElementById("chatFile");
  let file=fi.files[0];
  let txt=input.value.trim();
-
  if(!txt&&!file){
   setChatNotice("መልዕክት ወይም ፋይል ያስገቡ።",true);
   return;
  }
-
  let btn=document.getElementById("sendChatBtn");
-
  chatSending=true;
  btn.disabled=true;
  btn.textContent="SENDING...";
-
  try{
   let payload;
-
   if(file){
    if(file.size>15*1048576)throw Error("ፋይሉ ከ15MB በላይ ነው።");
-
    payload={
     type:detectMediaType(file),
     text:txt,
@@ -949,8 +910,7 @@ async function sendChatMessage(){
   }else{
    payload={type:"text",text:txt};
   }
-
-  let r=await chatFetch("/api/chat/send",{
+    let r=await chatFetch("/api/chat/send",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify(payload)
@@ -1077,6 +1037,165 @@ async function toggleVoiceRecording(){
   voiceStream?.getTracks().forEach(t=>t.stop());
   voiceStream=null;
   setChatNotice(e.message,true);
+ }
+}
+ let adminSessionToken = "";
+
+async function adminRequest(url, options={}){
+ if(!adminSessionToken)throw Error("እባክዎ እንደ Admin ይግቡ።");
+ const r=await fetch(url,{
+  ...options,
+  headers:{
+   ...(options.headers||{}),
+   Authorization:"Bearer "+adminSessionToken
+  },
+  cache:"no-store"
+ });
+ const data=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(data.error||"ጥያቄው አልተሳካም።");
+ return data;
+}
+
+async function adminLogin(){
+ const message=document.getElementById("adminLoginMessage");
+ message.textContent="በመግባት ላይ...";
+ try{
+  const r=await fetch("/api/admin/login",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    code:document.getElementById("adminCodeInput").value
+   })
+  });
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok||!data.token)throw Error(data.error||"Admin login አልተሳካም።");
+
+  adminSessionToken=data.token;
+  document.getElementById("adminLoginCard").style.display="none";
+  document.getElementById("adminPanel").style.display="block";
+  message.textContent="";
+  document.getElementById("adminStatus").textContent="Admin በትክክል ገብተዋል።";
+
+  await Promise.all([loadAdminUsers(),loadAdminMessages()]);
+ }catch(e){
+  message.textContent=e.message;
+ }
+}
+
+function adminLogout(){
+ adminSessionToken="";
+ document.getElementById("adminPanel").style.display="none";
+ document.getElementById("adminLoginCard").style.display="block";
+ document.getElementById("adminCodeInput").value="";
+ document.getElementById("adminLoginMessage").textContent="ከAdmin ወጥተዋል።";
+}
+
+async function loadAdminUsers(){
+ const box=document.getElementById("adminUsers");
+ box.textContent="በመጫን ላይ...";
+ try{
+  const data=await adminRequest("/api/admin/users?page=1");
+  box.replaceChildren();
+
+  if(!data.users?.length){
+   box.textContent="ተጠቃሚ አልተገኘም።";
+   return;
+  }
+
+  data.users.forEach(u=>{
+   const card=document.createElement("div");
+   card.className="card";
+
+   const name=document.createElement("b");
+   name.textContent=u.name||"ስም ያልተገለጸ";
+
+   const email=document.createElement("p");
+   email.textContent=u.email||"Email የለም";
+
+   const date=document.createElement("p");
+   date.className="small";
+   date.textContent="Joined: "+(u.created_at?new Date(u.created_at).toLocaleString():"");
+
+   const state=document.createElement("p");
+   state.textContent=u.banned?"⛔ BLOCKED":"🟢 ACTIVE";
+
+   const btn=document.createElement("button");
+   btn.className=u.banned?"secondary":"action";
+   btn.textContent=u.banned?"UNBLOCK USER":"BLOCK USER";
+   btn.onclick=()=>changeUserBan(u.id,!!u.banned);
+
+   card.append(name,email,date,state,btn);
+   box.append(card);
+  });
+ }catch(e){
+  box.textContent=e.message;
+ }
+}
+
+async function changeUserBan(id,banned){
+ if(!confirm(banned?"ይህን ተጠቃሚ Unblock ማድረግ ይፈልጋሉ?":"ይህን ተጠቃሚ Block ማድረግ ይፈልጋሉ?"))return;
+
+ try{
+  await adminRequest("/api/admin/users/"+encodeURIComponent(id)+"/ban",{
+   method:banned?"DELETE":"POST",
+   headers:{"Content-Type":"application/json"},
+   body:banned?undefined:JSON.stringify({reason:"Admin block"})
+  });
+  await loadAdminUsers();
+ }catch(e){
+  alert(e.message);
+ }
+}
+
+async function loadAdminMessages(){
+ const box=document.getElementById("adminMessages");
+ box.textContent="በመጫን ላይ...";
+ try{
+  const data=await adminRequest("/api/admin/messages");
+  box.replaceChildren();
+
+  if(!data.messages?.length){
+   box.textContent="መልዕክት አልተገኘም።";
+   return;
+  }
+
+  data.messages.forEach(m=>{
+   const card=document.createElement("div");
+   card.className="card";
+
+   const sender=document.createElement("b");
+   sender.textContent=m.sender_name||"ተጠቃሚ";
+
+   const body=document.createElement("p");
+   body.textContent=m.message_text||"Media message";
+
+   const date=document.createElement("p");
+   date.className="small";
+   date.textContent=m.created_at?new Date(m.created_at).toLocaleString():"";
+
+   const btn=document.createElement("button");
+   btn.className="secondary";
+   btn.textContent="🗑️ DELETE MESSAGE";
+   btn.onclick=()=>deleteAdminMessage(m.id);
+
+   card.append(sender,body,date,btn);
+   box.append(card);
+  });
+ }catch(e){
+  box.textContent=e.message;
+ }
+}
+
+async function deleteAdminMessage(id){
+ if(!confirm("ይህን መልዕክት ከTelegram ግሩፕና ከድረገፁ ማጥፋት ይፈልጋሉ?"))return;
+
+ try{
+  await adminRequest("/api/admin/messages/"+encodeURIComponent(id),{
+   method:"DELETE"
+  });
+  await loadAdminMessages();
+ }catch(e){
+  alert(e.message);
  }
 }
 
