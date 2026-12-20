@@ -1,6 +1,7 @@
 
 const express = require("express");
 const path = require("path");
+const registerAdminRoutes = require("./admin");
 
 const app = express();
 const PORT = process.env.PORT || 10000;
@@ -54,7 +55,7 @@ async function dbRequest(endpoint, options = {}) {
 }
 
 // =====================================
-// VERIFY WEBSITE USER
+// VERIFY WEBSITE USER + CHECK BLOCK
 // =====================================
 async function verifyUser(req) {
   if (!SUPABASE_URL || !SUPABASE_PUBLIC_KEY) {
@@ -81,7 +82,23 @@ async function verifyUser(req) {
     return null;
   }
 
-  return response.json();
+  const user = await response.json();
+
+  // Check whether this user is blocked by Admin.
+  try {
+    const bans = await dbRequest(
+      `chat_bans?select=user_id&user_id=eq.${encodeURIComponent(user.id)}&limit=1`
+    );
+
+    if (bans.length > 0) {
+      return null;
+    }
+  } catch (error) {
+    console.error("User block check failed:", error.message);
+    return null;
+  }
+
+  return user;
 }
 
 // =====================================
@@ -211,7 +228,6 @@ app.get("/health", (req, res) => {
 // =====================================
 app.post("/telegram/webhook", async (req, res) => {
   try {
-    // Verify Telegram webhook secret.
     if (
       !WEBHOOK_SECRET ||
       req.headers["x-telegram-bot-api-secret-token"] !== WEBHOOK_SECRET
@@ -230,7 +246,6 @@ app.post("/telegram/webhook", async (req, res) => {
 
     const chat = message.chat;
 
-    // Show both IDs clearly in Render Logs.
     console.log("========== TELEGRAM GROUP CHECK ==========");
     console.log("INCOMING GROUP ID:", String(chat.id));
     console.log("INCOMING GROUP NAME:", chat.title || "Unknown");
@@ -238,13 +253,11 @@ app.post("/telegram/webhook", async (req, res) => {
     console.log("INCOMING GROUP TYPE:", chat.type);
     console.log("===========================================");
 
-    // Only groups and supergroups are accepted.
     if (!["group", "supergroup"].includes(chat.type)) {
       console.log("Ignored: not a group message");
       return res.sendStatus(200);
     }
 
-    // Compare the incoming group with the configured group.
     if (
       !TELEGRAM_GROUP_ID ||
       String(chat.id).trim() !== TELEGRAM_GROUP_ID
@@ -253,12 +266,10 @@ app.post("/telegram/webhook", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    // Ignore messages sent by bots.
     if (message.from?.is_bot) {
       return res.sendStatus(200);
     }
 
-    // Ignore bot commands.
     if (message.text?.startsWith("/")) {
       return res.sendStatus(200);
     }
@@ -307,7 +318,7 @@ app.get("/api/chat/messages", async (req, res) => {
 
     if (!user) {
       return res.status(401).json({
-        error: "Login required"
+        error: "Login required or account blocked"
       });
     }
 
@@ -338,7 +349,7 @@ app.post("/api/chat/send", async (req, res) => {
 
     if (!user) {
       return res.status(401).json({
-        error: "Login required"
+        error: "Login required or account blocked"
       });
     }
 
@@ -357,7 +368,6 @@ app.post("/api/chat/send", async (req, res) => {
     let sent;
     let media = {};
 
-    // Send text message.
     if (type === "text") {
       if (!text || text.length > 4000) {
         return res.status(400).json({
@@ -371,7 +381,6 @@ app.post("/api/chat/send", async (req, res) => {
       });
 
     } else {
-      // Allowed media types.
       const allowed = {
         photo: [
           "image/jpeg",
@@ -473,7 +482,6 @@ app.post("/api/chat/send", async (req, res) => {
       };
     }
 
-    // Save sent message in Supabase.
     await saveMessage(
       chatId,
       sent.message_id,
@@ -551,6 +559,15 @@ app.get("/api/chat/media/:id", async (req, res) => {
     console.error("Media download error:", error.message);
     return res.sendStatus(500);
   }
+});
+
+// =====================================
+// REGISTER ADMIN API ROUTES
+// =====================================
+registerAdminRoutes(app, {
+  dbRequest,
+  telegram,
+  getGroupId
 });
 
 // =====================================
