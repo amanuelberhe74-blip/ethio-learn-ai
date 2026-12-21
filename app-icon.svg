@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="100" fill="#063d2c"/>
+<circle cx="256" cy="210" r="125" fill="#e8c66d"/>
+<circle cx="302" cy="170" r="105" fill="#063d2c"/>
+<path d="M112 340 Q184 306 256 348 Q328 306 400 340 L400 414 Q328 382 256 422 Q184 382 112 414Z" fill="white" stroke="#e8c66d" stroke-width="12"/>
+<path d="M256 348V421" stroke="#e8c66d" stroke-width="10"/>
+<text x="256" y="474" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#e8c66d">EJ</text>
+</svg>
