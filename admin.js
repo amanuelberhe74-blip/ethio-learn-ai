@@ -36,12 +36,12 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
       }
 
       const header = req.headers.authorization || "";
+
       if (!header.startsWith("Bearer ")) {
         return res.sendStatus(401);
       }
 
-      const token = header.slice(7);
-      const parts = token.split(".");
+      const parts = header.slice(7).split(".");
 
       if (parts.length !== 2) {
         return res.sendStatus(401);
@@ -139,6 +139,7 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
       });
     } catch (error) {
       console.error("Admin users error:", error.message);
+
       return res.status(500).json({
         error: "Users could not be loaded"
       });
@@ -157,13 +158,14 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
       return res.json({ messages });
     } catch (error) {
       console.error("Admin messages error:", error.message);
+
       return res.status(500).json({
         error: "Messages could not be loaded"
       });
     }
   });
 
-  // DELETE MESSAGE FROM TELEGRAM AND DATABASE
+  // DELETE MESSAGE
   app.delete("/api/admin/messages/:id", verifyAdmin, async (req, res) => {
     try {
       const id = encodeURIComponent(req.params.id);
@@ -184,21 +186,50 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
         return res.sendStatus(403);
       }
 
-      await telegram("deleteMessage", {
-        chat_id: message.telegram_chat_id,
-        message_id: message.telegram_message_id
-      });
+      // First try deleting from Telegram.
+      let telegramDeleted = false;
+      let telegramError = "";
 
+      if (message.telegram_message_id) {
+        try {
+          await telegram("deleteMessage", {
+            chat_id: message.telegram_chat_id,
+            message_id: message.telegram_message_id
+          });
+
+          telegramDeleted = true;
+        } catch (error) {
+          telegramError = error.message || "Telegram delete failed";
+
+          console.warn(
+            "Telegram message deletion failed:",
+            telegramError
+          );
+        }
+      } else {
+        telegramError = "Telegram message ID is missing";
+      }
+
+      // Always remove the message from the website database.
       await dbRequest(
         `chat_messages?id=eq.${id}`,
         { method: "DELETE" }
       );
 
-      return res.json({ success: true });
+      return res.json({
+        success: true,
+        telegramDeleted,
+        message: telegramDeleted
+          ? "Message deleted from Telegram and website"
+          : "Message deleted from website database",
+        telegramError: telegramDeleted ? null : telegramError
+      });
+
     } catch (error) {
       console.error("Admin delete error:", error.message);
+
       return res.status(500).json({
-        error: "Message could not be deleted"
+        error: "Message could not be deleted from website"
       });
     }
   });
@@ -228,6 +259,7 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
       return res.json({ success: true });
     } catch (error) {
       console.error("Admin block error:", error.message);
+
       return res.status(500).json({
         error: "User could not be blocked"
       });
@@ -253,6 +285,7 @@ function registerAdminRoutes(app, { dbRequest, telegram, getGroupId }) {
       return res.json({ success: true });
     } catch (error) {
       console.error("Admin unblock error:", error.message);
+
       return res.status(500).json({
         error: "User could not be unblocked"
       });
