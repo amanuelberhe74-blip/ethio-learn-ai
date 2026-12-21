@@ -2,6 +2,7 @@
 const express = require("express");
 const path = require("path");
 const registerAdminRoutes = require("./admin");
+const registerPushRoutes = require("./push");
 
 const app = express();
 const PORT = process.env.PORT || 10000;
@@ -100,6 +101,14 @@ async function verifyUser(req) {
 
   return user;
 }
+
+// =====================================
+// REGISTER PUSH NOTIFICATION SYSTEM
+// =====================================
+const sendPushToAll = registerPushRoutes(app, {
+  dbRequest,
+  verifyUser
+});
 
 // =====================================
 // SAVE MESSAGE TO SUPABASE
@@ -299,6 +308,22 @@ app.post("/telegram/webhook", async (req, res) => {
       }
     );
 
+    // =================================
+    // PUSH: TELEGRAM MESSAGE NOTIFICATION
+    // =================================
+    try {
+      await sendPushToAll({
+        title: "ETHIO JIHAD",
+        body: text || "አዲስ የመልዕክት ማሳወቂያ አለ።",
+        url: "/"
+      });
+    } catch (pushError) {
+      console.error(
+        "Telegram push error:",
+        pushError.message
+      );
+    }
+
     console.log("TELEGRAM MESSAGE SAVED SUCCESSFULLY");
 
     return res.sendStatus(200);
@@ -489,6 +514,26 @@ app.post("/api/chat/send", async (req, res) => {
       text,
       media
     );
+
+    // =================================
+    // PUSH: WEBSITE MESSAGE NOTIFICATION
+    // Do not notify the sender.
+    // =================================
+    try {
+      await sendPushToAll(
+        {
+          title: "ETHIO JIHAD",
+          body: text || "አዲስ የGroup መልዕክት አለ።",
+          url: "/"
+        },
+        user.id
+      );
+    } catch (pushError) {
+      console.error(
+        "Website push error:",
+        pushError.message
+      );
+    }
 
     return res.json({ success: true });
 
