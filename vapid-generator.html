@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ETHIO JIHAD - VAPID Generator</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,sans-serif;
+  background:#f4f7f3;
+  color:#173d2e;
+  padding:20px;
+  max-width:600px;
+  margin:auto;
+}
+
+h2{
+  color:#16834a;
+}
+
+button{
+  width:100%;
+  padding:14px;
+  background:#16834a;
+  color:white;
+  border:0;
+  border-radius:8px;
+  font-size:16px;
+  margin:8px 0;
+}
+
+textarea{
+  width:100%;
+  height:90px;
+  padding:12px;
+  border:1px solid #aaa;
+  border-radius:8px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.box{
+  background:white;
+  padding:15px;
+  border-radius:10px;
+  margin-top:15px;
+}
+
+.warning{
+  background:#fff1d6;
+  padding:12px;
+  border-radius:8px;
+  color:#704800;
+}
+</style>
+</head>
+
+<body>
+
+<h2>ETHIO JIHAD</h2>
+<h3>VAPID Key Generator</h3>
+
+<p>
+Generate secure keys for website push notifications.
+</p>
+
+<button onclick="generateKeys()">
+GENERATE VAPID KEYS
+</button>
+
+<div class="box">
+
+<h3>PUBLIC KEY</h3>
+
+<textarea id="publicKey" readonly></textarea>
+
+<button onclick="copyKey('publicKey')">
+COPY PUBLIC KEY
+</button>
+
+</div>
+
+<div class="box">
+
+<h3>PRIVATE KEY</h3>
+
+<textarea id="privateKey" readonly></textarea>
+
+<button onclick="copyKey('privateKey')">
+COPY PRIVATE KEY
+</button>
+
+</div>
+
+<p id="status"></p>
+
+<div class="warning">
+<strong>SECURITY WARNING</strong>
+<br><br>
+Never share your PRIVATE KEY.
+Do not send it in screenshots or messages.
+Keep it secret.
+</div>
+
+<script>
+
+function base64UrlEncode(bytes){
+
+  let binary = "";
+
+  for(const byte of bytes){
+    binary += String.fromCharCode(byte);
+  }
+
+  return btoa(binary)
+    .replace(/\+/g,"-")
+    .replace(/\//g,"_")
+    .replace(/=+$/,"");
+}
+
+async function generateKeys(){
+
+  try{
+
+    document.getElementById("status").textContent =
+      "Generating keys...";
+
+    const keyPair = await crypto.subtle.generateKey(
+      {
+        name:"ECDSA",
+        namedCurve:"P-256"
+      },
+      true,
+      ["sign","verify"]
+    );
+
+    const publicBytes = new Uint8Array(
+      await crypto.subtle.exportKey(
+        "raw",
+        keyPair.publicKey
+      )
+    );
+
+    const privateJwk = await crypto.subtle.exportKey(
+      "jwk",
+      keyPair.privateKey
+    );
+
+    const publicKey = base64UrlEncode(publicBytes);
+
+    const privateKey = privateJwk.d;
+
+    if(!publicKey || !privateKey){
+      throw new Error("Key generation failed");
+    }
+
+    document.getElementById("publicKey").value =
+      publicKey;
+
+    document.getElementById("privateKey").value =
+      privateKey;
+
+    document.getElementById("status").textContent =
+      "Keys generated successfully!";
+
+  }catch(error){
+
+    document.getElementById("status").textContent =
+      "Error: " + error.message;
+
+  }
+
+}
+
+async function copyKey(id){
+
+  const value = document.getElementById(id).value;
+
+  if(!value){
+    alert("Generate keys first.");
+    return;
+  }
+
+  try{
+
+    await navigator.clipboard.writeText(value);
+
+    alert("Copied successfully!");
+
+  }catch(error){
+
+    alert("Copy failed. Select and copy the text manually.");
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
