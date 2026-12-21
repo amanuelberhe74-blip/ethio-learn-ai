@@ -1,0 +1,19 @@
+{
+  "name": "ETHIO JIHAD",
+  "short_name": "ETHIO JIHAD",
+  "description": "Islamic Learning and Peaceful Community Platform",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#063d2c",
+  "theme_color": "#063d2c",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
